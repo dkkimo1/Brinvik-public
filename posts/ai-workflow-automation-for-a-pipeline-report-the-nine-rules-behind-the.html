@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI workflow automation for a pipeline report: the nine rules behind the numbers</title>
+<meta name="description" content="AI workflow automation for a sales team often starts with the weekly pipeline report, because it is the same work every Monday. For the numbers to be useful, they have to mean the same thing every week, so the team can compare them and a script can check them. This guide goes through the nine rules ">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-workflow-automation-for-a-pipeline-report-the-nine-rules-behind-the.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI workflow automation for a pipeline report: the nine rules behind the numbers">
+<meta property="og:description" content="AI workflow automation for a sales team often starts with the weekly pipeline report, because it is the same work every Monday. For the numbers to be useful, they have to mean the same thing every week, so the team can compare them and a script can check them. This guide goes through the nine rules ">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-workflow-automation-for-a-pipeline-report-the-nine-rules-behind-the.html">
+<meta property="article:published_time" content="2026-12-01T14:30:03.092Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>AI workflow automation for a pipeline report: the nine rules behind the numbers</h1>
+<time datetime="2026-12-01T14:30:03.092Z">December 1, 2026</time>
+<article>
+<p>AI workflow automation for a sales team often starts with the weekly pipeline report, because it is the same work every Monday. For the numbers to be useful, they have to mean the same thing every week, so the team can compare them and a script can check them. This guide goes through the nine rules that do that, using a published test where Claude built the Monday report from four messy CRM exports.</p>
+
+<figure><figcaption>The test: a CRM export becomes the figures for the Monday meeting.</figcaption></figure>
+
+<h2>The report in one paragraph</h2>
+
+<p>The report answers three questions. What moved since last week: forward, back, won, lost and new. Which open deals have had no activity for 14 days or more. And where open pipeline stands against target. Claude reads the export and answers with the figures, and a script draws them into a 30-second film that opens the meeting.</p>
+
+<h2>Why does an AI pipeline report need rules?</h2>
+
+<p>Because words like "stuck", "duplicate" and "moved" can each mean more than one thing. Without rules, the model picks a meaning, and it may pick a different one from the person who checks the result. With rules, every figure has one definition, so two runs and a key can be compared line by line.</p>
+
+<p>In the test, a bare prompt, with the same three questions and the same answer shape but none of the rules, got 17 of 19 figures on a file of edge cases. Both misses were choices the prompt never settled: it broke a tie in the top three Z to A, and it counted a blank amount on a closed deal as missing. The prompt with rules got all 19 right on the same file in all three runs.</p>
+
+<h2>Rule 1: what counts as the same deal</h2>
+
+<p>Two rows are the same deal when the deal name and the company match, ignoring upper and lower case and spaces at the start or end. Keep the row with the latest last activity, where a blank last activity is the oldest. If that ties, keep the row that comes later in the file.</p>
+
+<p>Real exports carry duplicates, often from an import that ran twice or a deal someone typed again. The test files include one that differs only in case and spacing. Without a rule, one model removes it and another keeps it, and the deal count moves for no reason.</p>
+
+<h2>Rule 2: a blank amount</h2>
+
+<p>A blank amount is unknown, and it counts as 0 in every sum. The report also shows how many open deals have no amount, so the room knows how much of the pipeline figure is missing. A coverage figure built on half the deals having no value is a different number from one where every deal is priced.</p>
+
+<h2>Rule 3: which stages are open</h2>
+
+<p>Lead, Qualified, Meeting booked, Proposal sent and Negotiation are open, in that order. Closed won and Closed lost are closed. The order is what makes forward and back possible to compute, so stage names in your CRM have to be mapped to these seven before anything runs.</p>
+
+<h2>Rule 4: what counts as new</h2>
+
+<p>A deal is new when it was created on or after the report date minus 7 days. The test file of edge cases puts deals exactly on the 7-day edge, because that is where two readings of "this week" disagree.</p>
+
+<h2>Rule 5: what counts as a move</h2>
+
+<p>Compare the stage with the stage last week. A blank stage last week means a new deal, not a move. Forward means a later open stage. Back means an earlier stage. Won means Closed won now and not last week, and lost the same for Closed lost.</p>
+
+<p>A deal that moved twice in a week shows as one move. And a closed deal that was reopened is counted as moved back if it was won, and not at all if it was lost, because the rules do not cover reopening.</p>
+
+<h2>Rule 6: what counts as stuck</h2>
+
+<p>An open deal is stuck when there are 14 or more days between its last activity and the report date. If last activity is blank, use the created date. The report lists the three stuck deals with the highest amount, highest first, and breaks a tie by deal name A to Z.</p>
+
+<p>The tie-break is the rule the bare prompt missed. It sounds like a detail until the same three deals show up in a different order in two reports and someone asks which is right.</p>
+
+<figure><figcaption>From the film. Stuck deals are named on screen.</figcaption></figure>
+
+<h2>Rule 7: coverage</h2>
+
+<p>Coverage is the sum of open amounts divided by the target, times 100, rounded half up to a whole number. One of the test files is built so coverage lands on exactly 87.5 percent, which is where "round half up" and other rounding rules give different answers.</p>
+
+<p>Coverage is not a forecast. Nothing is weighted by stage and nothing is predicted, so a pipeline full of early leads and a pipeline full of deals in negotiation can show the same figure.</p>
+
+<p>Stuck is also where a dirty CRM shows. A deal nobody updated looks stuck, because as far as the export knows, it is. The report cannot tell a forgotten deal from a quiet one, and it should not try: the seller who owns it can say which in a sentence.</p>
+
+<h2>Rule 8: overdue</h2>
+
+<p>An open deal is overdue when its expected close date is before the report date. A close date on the report date itself is not overdue, and one of the test rows sits exactly there.</p>
+
+<h2>Rule 9: missing amount</h2>
+
+<p>An open deal with a blank amount is counted as missing. The bare prompt counted a closed deal with a blank amount too, which is one of its two misses on the edge-case file.</p>
+
+<h2>What happened in the test</h2>
+
+<p>Four invented exports were used: three generated ones of 48, 86 and 117 rows with typical mess, one of them a Danish Excel export with semicolons and <code>125.000,00</code> amounts, and one hand-written file of 40 rows hitting one or two rows per branch of the rules. The key was computed with pandas before the first run.</p>
+
+<p>With the rules, Claude got all 19 figures right in 11 of 12 runs. The twelfth gave no answer at all: Claude wrote a Python script to do the sums, could not run it because the run had every tool switched off, and stopped. The bare prompt gave no answer on 2 of its 4 files.</p>
+
+<h2>The check that makes it safe to automate</h2>
+
+<p>Rules make figures comparable. A check makes them safe. The render script recomputes every figure from the CSV with the same rules before it draws anything, prints any figure where Claude's answer differs, and warns about any amount or date it cannot read. Run with <code>--strict</code>, it exits with an error, so a scheduled report stops instead of opening the meeting on a wrong number.</p>
+
+<h2>Which columns does the export need?</h2>
+
+<p>Nine, in this order, whatever your CRM calls them: deal name, company, stage, amount, owner, created, last activity, expected close, and stage last week. The last one is what makes moves possible. Many CRMs have no such column, and the fix is simple: keep last Monday's export and copy its stage column across into this week's file before the run.</p>
+
+<p>Column names and formats vary between systems, and the prompt says so. Dates may be written 2026-10-19 or 19-10-2026, and amounts as 125000, 125.000,00 or 125000 DKK. The check in the render script reads those formats too, plus 125,000.00 and 1.250.000. Anything else is read as blank and printed as a warning, so a column in a format nobody expected shows up before the meeting rather than in it.</p>
+
+<h2>Changing a rule</h2>
+
+<p>The prompt, the key script and the check all carry the same definitions. When one changes, all three have to change on the same day, or the check will flag every report as wrong.</p>
+
+<h2>How to adapt the rules to your own CRM</h2>
+
+<p>Keep the nine rules and change only what your sales process needs. If "stuck" means 10 days in your team, change the number in the prompt and in the check together. If you count a deal as new from the first meeting rather than from creation, say so. Every definition is written down once and used by both Claude and the script.</p>
+
+<h2>Further reading</h2>
+
+<p>The original write-up, with the film and an interactive demo where you can edit five rows and watch the figures change, is <a href="https://brinvik.com/en/resources/ai-workflow-automation-pipeline-report-from-csv?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-ai-workflow-automation-pipeline-report-from-csv&amp;utm_content=githubpages-en">The sales meeting with the same numbers every week. Claude turns them into a film everyone can follow</a>. The Danish edition is <a href="https://brinvik.com/da/ressourcer/ai-automatisering-pipelinerapport-fra-csv?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-ai-workflow-automation-pipeline-report-from-csv&amp;utm_content=githubpages-da">Salgsmødet med de samme tal hver uge. Claude laver dem om til en film, alle kan følge</a>.</p>
+
+<p>For a team that wants this running against its own CRM every Monday, with the check built in, see <a href="https://brinvik.com/en/services/internal-ai-tools?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-ai-workflow-automation-pipeline-report-from-csv&amp;utm_content=githubpages-en-service">internal AI tools for sales teams</a>.</p>
+</article>
+</main>
+</body>
+</html>
