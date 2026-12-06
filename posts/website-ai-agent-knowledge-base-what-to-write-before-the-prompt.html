@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website AI agent knowledge base: what to write before the prompt</title>
+<meta name="description" content="A website AI agent is only as good as what it knows about your plans, your prices and your people. This guide is about writing it first. It uses a published test with 20 invented enquiries to show which facts an agent actually needed, and which instructions turned out to matter much less than expect">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/website-ai-agent-knowledge-base-what-to-write-before-the-prompt.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Website AI agent knowledge base: what to write before the prompt">
+<meta property="og:description" content="A website AI agent is only as good as what it knows about your plans, your prices and your people. This guide is about writing it first. It uses a published test with 20 invented enquiries to show which facts an agent actually needed, and which instructions turned out to matter much less than expect">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/website-ai-agent-knowledge-base-what-to-write-before-the-prompt.html">
+<meta property="article:published_time" content="2026-12-06T18:00:04.795Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>Website AI agent knowledge base: what to write before the prompt</h1>
+<time datetime="2026-12-06T18:00:04.795Z">December 6, 2026</time>
+<article>
+<p>A website AI agent is only as good as what it knows about your plans, your prices and your people. This guide is about writing it first. It uses a published test with 20 invented enquiries to show which facts an agent actually needed, and which instructions turned out to matter much less than expected.</p>
+
+<figure><figcaption>The test behind this guide: two AI agents, 20 buyers, one knowledge base.</figcaption></figure>
+
+<h2>What the test did</h2>
+
+<p>Two Claude agents read the same 20 enquiries from a contact form for Vognlog, an invented Danish firm that sells job planning to service companies on three plans: Start, Team and Business. One agent was given a single goal sentence. The other was given a 40-line qualification flowchart. Both had the same knowledge base and the same answer format, and each had to pick a plan and a next step for every buyer.</p>
+
+<p>Both agents got all 20 buyers right, twice. The same flowchart, run as plain rules with no model behind it, got 3 wrong. In every one of those three, Claude had the same flowchart line in front of it and followed the knowledge base instead.</p>
+
+<p>So the useful lesson for anyone setting up an agent is about the knowledge base. Here is what Vognlog's knowledge base had to say for the agent to get the hard cases right, written as a checklist you can copy.</p>
+
+<h2>What should a website AI agent know before it answers a buyer?</h2>
+
+<p>At minimum it needs your plans, your prices, the thresholds between plans, a definition of who counts as a user, and who on your side handles which kind of enquiry. Without them, the agent has to guess, and a guess on a sales page usually means an oversell or a lost buyer.</p>
+
+<h2>1. Plan thresholds, stated as numbers</h2>
+
+<p>Vognlog's knowledge base says Business starts at 25 users. That one sentence decided two of the three cases the rules got wrong.</p>
+
+<p>Buyer 1 runs a firm with 6 fitters and asked for Business by name. Line 21 of the flowchart says a buyer who asks for Business by name gets Business, so the rules sent him to a sales call. What he described, a text to customers and today's jobs on a phone, is in Team. Claude read the threshold and recommended Team.</p>
+
+<p>Write the threshold as a number, not as "for larger teams". An agent can compare 6 with 25. It cannot compare 6 with "larger".</p>
+
+<h2>2. Who counts as a user</h2>
+
+<p>Buyer 12 has 30 staff. Only 3 of them sit in the office and plan jobs. The carpenters just get a text. The rules took the first number in the message, 30, and picked Business. Claude picked Start, at 129 kroner per user per month, because the knowledge base says who counts as a user.</p>
+
+<p>A seat count that is obvious inside the company can be invisible to a buyer. Say it plainly: who logs in, who only receives messages, and whether the second group costs anything.</p>
+
+<h2>3. What your technical terms actually cover</h2>
+
+<p>Buyer 18 owns a painting firm. He wrote that his 12 painters would like SSO via Google because people keep forgetting their passwords. Line 19 of the flowchart routes any message that mentions SSO to Business. The rules did that and sent 12 painters to a sales call about a plan that starts at 25 users.</p>
+
+<p>Claude answered that Google sign-in is included in every plan, so the painters could use their Google account instead of a password, and recommended Team at 219 kroner per user per month, with a trial he could start himself. It could do that because the knowledge base says Google sign-in is not the same as SAML SSO.</p>
+
+<p>Buyers use your vocabulary loosely. If a term in your product means something narrower than it does in everyday speech, write both meanings down and say which plan carries which.</p>
+
+<figure><figcaption>The film of the test opens on enquiry 18, the painter who wrote SSO and meant passwords.</figcaption></figure>
+
+<h2>4. Who handles what</h2>
+
+<p>An existing customer belongs with their account owner, not with sales. Vognlog's knowledge base says so, and the enquiries carried the CRM context an agent would see, including whether the sender is already a customer and who owns the account.</p>
+
+<p>Five next steps were possible in the test: buy on their own, sales call, account owner, support, or answer only. Each of them needs a sentence in the knowledge base saying when it applies. If your agent cannot see the CRM, it cannot route an existing customer correctly no matter how well the prompt is written, so decide early what the agent may look up.</p>
+
+<h2>5. Discounts and special cases</h2>
+
+<p>Buyer 9 was a non-profit. The goal agent sent them to buy on their own, and the flowchart agent sent them to support for the discount, in both runs. The key accepted both answers because the knowledge base allowed both. If you have a preferred route for a special case, write it down, or accept that two good agents may pick different routes.</p>
+
+<h2>6. Links the agent is told to send</h2>
+
+<p>Four of the flowchart replies contained a placeholder such as "[trial link]". Step 30 of the flowchart told the agent to send the trial link, and the knowledge base had no link to send. The score did not catch it, because it only checked plan and next step.</p>
+
+<p>Every link an instruction mentions has to exist in the knowledge base. Read a sample of replies by hand before going live, and search them for square brackets.</p>
+
+<h2>Do the instructions matter at all?</h2>
+
+<p>Less than you might think, on top of a good knowledge base. In this test the one-sentence goal and the 40-line flowchart both reached 20 of 20, and the two arms disagreed on one buyer only. Where they did differ was length: about 115 words per reply with the goal sentence, about 66 with the flowchart, partly because line 37 caps a reply at 90 words.</p>
+
+<p>The instructions mattered a great deal in one place: when there was no model behind them. A decision tree follows its lines. If a line is wrong, every buyer who triggers it is routed wrong, and nothing weighs the line against what the buyer actually wrote.</p>
+
+<h2>What this test cannot tell you</h2>
+
+<p>The knowledge base in the test answers every trap, so it shows what a good knowledge base does. It does not show how an agent copes with a thin one. Claude also wrote the flowchart and the traps, and lines 16, 19 and 21 are exactly the lines the traps hit. A careful sales team might not write them that way, and sending anyone who asks for the top plan to a sales call is a reasonable way to sell. Here it was scored wrong because the knowledge base sells Business from 25 users only.</p>
+
+<p>The enquiries are 20 invented, single-message records, run twice per prompt. The first version used a company name that belonged to a real Danish firm, so every company was renamed and all 80 runs were made again on 11 October. The result was the same: 20, 20 and 17.</p>
+
+<h2>How to test your own website AI agent before launch</h2>
+
+<ol><li>Write the knowledge base first, using the six points above.</li><li>Take 20 real enquiries. Remove names and contact details, and keep what the agent would see in your CRM.</li><li>Write the right plan and next step for each one, and save that answer key with a date before anything runs.</li><li>Run each enquiry in its own fresh Claude conversation, twice.</li><li>Score plan and next step against the key, then read the replies for placeholders and claims your knowledge base does not support.</li></ol>
+
+<p>The whole test is free to copy: the 20 enquiries, the answer key, the knowledge base, both prompts and the scripts. Swap in your own plans and enquiries and you have a check you can rerun every time the knowledge base changes.</p>
+
+<h2>How often should you rerun the test?</h2>
+
+<p>Every time the knowledge base changes. A new price, a new plan threshold or a new rule about who handles existing customers can turn a correct agent into one that routes a whole group of buyers wrong. Keep the 20 enquiries and the key together with the knowledge base, add an enquiry each time a real buyer surprises you, and rerun the set before the change goes live. It is a short check, and it catches exactly the kind of mistake the three lost buyers in this test show.</p>
+
+<h2>Further reading</h2>
+
+<p>The original write-up, with an interactive replay where you can step through all 20 buyers and see which flowchart line decided each one, is <a href="https://brinvik.com/en/resources/website-ai-agent-one-goal-vs-flowchart?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-website-ai-agent-one-goal-vs-flowchart&amp;utm_content=githubpages-en">One goal sentence against a 40-line flowchart: two AI agents, 20 buyers</a>. The Danish edition is <a href="https://brinvik.com/da/ressourcer/ai-agent-til-hjemmeside-en-saetning-mod-flowchart?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-website-ai-agent-one-goal-vs-flowchart&amp;utm_content=githubpages-da">Én målsætning mod et flowchart på 40 linjer: to AI-agenter, 20 henvendelser</a>.</p>
+
+<p>I set up agents like this on company websites, starting with the knowledge base and a test on the company's own enquiries before the agent meets a real buyer. More on how that works: <a href="https://brinvik.com/en/services/website-ai-agent?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-website-ai-agent-one-goal-vs-flowchart&amp;utm_content=githubpages-en-service">website AI agent with Brinvik</a>.</p>
+</article>
+</main>
+</body>
+</html>
