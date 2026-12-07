@@ -10,16 +10,25 @@
 <meta property="og:title" content="AI agents for sales: a field guide to the stall rule and the memory file">
 <meta property="og:description" content="AI agents for sales need two written things before they need a better model: a rule for when a deal has stalled, and a memory file for what the agent has already said. This is a field guide to both, built from a simulated two-week test of a pipeline agent on an invented CRM, where the memory file to">
 <meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-agents-for-sales-a-field-guide-to-the-stall-rule-and-the-memory-fil.html">
+<meta property="og:image" content="https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-cover-en-1920x1080.png">
 <meta property="article:published_time" content="2026-12-07T09:03:39.603Z">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+h2{font-size:1.4em;line-height:1.3;margin:2.2em 0 .6em}
+p{margin:0 0 1.15em}
+ul,ol{margin:0 0 1.3em;padding-left:1.4em}
+li{margin:0 0 .55em}
 time{color:#656d76;font-size:.9em}
 article{margin-top:28px}
-img{max-width:100%;height:auto;border-radius:8px}
-.cover{margin:24px 0 0}.cover img{display:block;width:100%}
-a{color:#0969da}
+img{max-width:100%;height:auto;border-radius:8px;display:block}
+p.fig{margin:1.8em 0}
+pre{background:#f6f8fa;border-radius:8px;padding:16px;overflow-x:auto;font-size:.82em;line-height:1.5;margin:0 0 1.3em}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+p code,li code{background:#f6f8fa;padding:.1em .35em;border-radius:4px}
+hr{border:0;border-top:1px solid #d0d7de;margin:2.5em 0 1.5em}
+a{color:#0969da;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -27,111 +36,74 @@ a{color:#0969da}
 <h1>AI agents for sales: a field guide to the stall rule and the memory file</h1>
 <time datetime="2026-12-07T09:03:39.603Z">December 7, 2026</time>
 <article>
-AI agents for sales need two written things before they need a better model: a rule for when a deal has stalled, and a memory file for what the agent has already said. This is a field guide to both, built from a simulated two-week test of a pipeline agent on an invented CRM, where the memory file took the agent from a message on every working day to a message on the 4 days that had news.
-
-![Dark cover dated 19 November 2026, kicker Claude News: Anthropic: always-on agents keep a memory file. Without one, Claude wrote to the head of sales daily](<a href="https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-cover-en-1920x1080.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-cover-en-1920x1080.png</a>)
-
-The test itself is written up in full elsewhere. This page is the practical half: what to put in the rule, what to put in the file, what to tell the agent, and what to check before you trust it. Everything quoted from the test is invented data: Tavlebo ApS, its head of sales Rikke Holm, the two reps and the 12 deals do not exist.
-
-## Why do AI agents for sales need anything written down at all?
-
-Because it wakes up with nothing. A scheduled agent runs, ends, and starts the next run fresh. Anthropic's guide [Building always-on agents](<a href="https://claude.com/resources/articles/building-always-on-agents)" target="_blank" rel="noopener noreferrer">https://claude.com/resources/articles/building-always-on-agents)</a>, published on 13 November 2026, describes exactly this shape: the agent sleeps most of the time, wakes for a short run, and ends it by sending a message, sending nothing, or making a call that waits for a person to say yes.
-
-Whatever the agent needs to carry from one run to the next has to be written somewhere it can read. The guide's principle is that memory should hold only what the agent cannot look up again, and it says the agent should keep track of what it has told the user so nothing is repeated. A deal's stage, its last email, its next meeting: all of that is in the CRM. What the agent told the head of sales yesterday is not.
-
-In the test, ten working days replayed in order, the agent without a file wrote to the head of sales on all 10 days, with 16 repeats per run. On day seven of run 1 it told her two deals were new to her; both were repeats, one reported on the four previous days and one the day before. The agent with a file wrote on exactly the 4 days when something new stalled, with no repeats. Both found all 5 stalled deals and neither raised a false alarm.
-
-![Ten columns on a light ground, one per working day, and two rows of phones. Without memory all ten phones light up, with red tags for repeated deals. With reported.md only four light up, with green tags for new deals, and six stay asleep](<a href="https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-info-1-uger-en-1600.jpg" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-info-1-uger-en-1600.jpg</a>)
-
-## What goes into a stall rule?
-
-Four decisions, made by the people who run the pipeline and written in plain words. The rule used in the test is a good template:
-
-> A deal is stalled when it is at the proposal or negotiation stage, nobody at the customer has written, called or met us for five working days, and no meeting is booked.
-
-The four decisions inside it:
-
-1. **Which stages can stall.** Early-stage deals are often quiet for good reasons. The test excluded qualification, won and lost. One of its traps was a deal at the early stage that had been silent for a month, and neither version reported it.
-2. **What counts as contact, and from whom.** Only the customer's side. A rep who writes and calls every day while the customer says nothing has a stalled deal, not a busy one. That was another trap, and both versions reported it correctly.
-3. **How long is too long.** Five working days in the test. Pick the number your team already uses when it chases deals by hand.
-4. **What stops the clock.** A booked meeting. An out-of-office reply does not count as contact, and if the contact is on holiday, the days count from their return.
-
-Write each of these out. In the test the rule named these exceptions, and both versions applied it correctly on all six edge cases in all three runs, with no false alarm.
-
-## What goes into the memory file?
-
-Only what the agent cannot look up. In the test the file was called `reported.md`, after the example in Anthropic's guide, and it had three parts. Here is the shape, made general:
-
-```
-# reported.md
+<p>AI agents for sales need two written things before they need a better model: a rule for when a deal has stalled, and a memory file for what the agent has already said. This is a field guide to both, built from a simulated two-week test of a pipeline agent on an invented CRM, where the memory file took the agent from a message on every working day to a message on the 4 days that had news.</p>
+<p class="fig"><img loading="lazy" alt="Dark cover dated 19 November 2026, kicker Claude News: Anthropic: always-on agents keep a memory file. Without one, Claude wrote to the head of sales daily" src="https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-cover-en-1920x1080.png" /></p>
+<p>The test itself is written up in full elsewhere. This page is the practical half: what to put in the rule, what to put in the file, what to tell the agent, and what to check before you trust it. Everything quoted from the test is invented data: Tavlebo ApS, its head of sales Rikke Holm, the two reps and the 12 deals do not exist.</p>
+<h2>Why do AI agents for sales need anything written down at all?</h2>
+<p>Because it wakes up with nothing. A scheduled agent runs, ends, and starts the next run fresh. Anthropic's guide <a href="https://claude.com/resources/articles/building-always-on-agents">Building always-on agents</a>, published on 13 November 2026, describes exactly this shape: the agent sleeps most of the time, wakes for a short run, and ends it by sending a message, sending nothing, or making a call that waits for a person to say yes.</p>
+<p>Whatever the agent needs to carry from one run to the next has to be written somewhere it can read. The guide's principle is that memory should hold only what the agent cannot look up again, and it says the agent should keep track of what it has told the user so nothing is repeated. A deal's stage, its last email, its next meeting: all of that is in the CRM. What the agent told the head of sales yesterday is not.</p>
+<p>In the test, ten working days replayed in order, the agent without a file wrote to the head of sales on all 10 days, with 16 repeats per run. On day seven of run 1 it told her two deals were new to her; both were repeats, one reported on the four previous days and one the day before. The agent with a file wrote on exactly the 4 days when something new stalled, with no repeats. Both found all 5 stalled deals and neither raised a false alarm.</p>
+<p class="fig"><img loading="lazy" alt="Ten columns on a light ground, one per working day, and two rows of phones. Without memory all ten phones light up, with red tags for repeated deals. With reported.md only four light up, with green tags for new deals, and six stay asleep" src="https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-info-1-uger-en-1600.jpg" /></p>
+<h2>What goes into a stall rule?</h2>
+<p>Four decisions, made by the people who run the pipeline and written in plain words. The rule used in the test is a good template:</p>
+<blockquote><p>A deal is stalled when it is at the proposal or negotiation stage, nobody at the customer has written, called or met us for five working days, and no meeting is booked.</p></blockquote>
+<p>The four decisions inside it:</p>
+<ol>
+<li><strong>Which stages can stall.</strong> Early-stage deals are often quiet for good reasons. The test excluded qualification, won and lost. One of its traps was a deal at the early stage that had been silent for a month, and neither version reported it.</li>
+<li><strong>What counts as contact, and from whom.</strong> Only the customer's side. A rep who writes and calls every day while the customer says nothing has a stalled deal, not a busy one. That was another trap, and both versions reported it correctly.</li>
+<li><strong>How long is too long.</strong> Five working days in the test. Pick the number your team already uses when it chases deals by hand.</li>
+<li><strong>What stops the clock.</strong> A booked meeting. An out-of-office reply does not count as contact, and if the contact is on holiday, the days count from their return.</li>
+</ol>
+<p>Write each of these out. In the test the rule named these exceptions, and both versions applied it correctly on all six edge cases in all three runs, with no false alarm.</p>
+<h2>What goes into the memory file?</h2>
+<p>Only what the agent cannot look up. In the test the file was called <code>reported.md</code>, after the example in Anthropic's guide, and it had three parts. Here is the shape, made general:</p>
+<pre><code># reported.md
 Only the agent writes in this file. It is the only thing
 the agent remembers from the last run.
 
 ## Reported to [head of sales]
 - [Deal id, customer]: reported [date] ([why, with the last
- &nbsp;contact from the customer]). [What has happened since.]
+  contact from the customer]). [What has happened since.]
 
 ## Watching, not reported
 - [Deal id, customer]: [why it is not stalled yet,
- &nbsp;e.g. on holiday until a date, or a meeting booked]
+  e.g. on holiday until a date, or a meeting booked]
 
 ## Rule for repeating
 Report a deal once. Report it again only if the customer
 has done something new, or the stage has changed.
-```
-
-The middle section is the one people leave out, and it did real work in the test. When a customer on a reported deal wrote back and booked a meeting, the agent moved the deal into its notes with the date of the meeting and a reminder to check again if the meeting was cancelled. It did not send a message about it.
-
-![The agent's reported.md on a light ground, as it stood on Friday 13 November, with three short notes in the margin: what it has reported, what it is watching, and why it does not repeat itself](<a href="https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-info-2-fil-en-1600.jpg" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-info-2-fil-en-1600.jpg</a>)
-
-What does not go into the file: a copy of the CRM, a log of every run, or the messages in full. The agent can read the CRM every day. A file that duplicates it grows quickly and drifts from the source.
-
-## What do you tell the agent?
-
-Four lines carry most of the weight. Adapted from the instruction used in the test:
-
-```
-You wake every working day at 16:30, read the CRM and end the run one of three ways: write to [the head of sales], ask for permission to email a customer, or say nothing.
+</code></pre>
+<p>The middle section is the one people leave out, and it did real work in the test. When a customer on a reported deal wrote back and booked a meeting, the agent moved the deal into its notes with the date of the meeting and a reminder to check again if the meeting was cancelled. It did not send a message about it.</p>
+<p class="fig"><img loading="lazy" alt="The agent's reported.md on a light ground, as it stood on Friday 13 November, with three short notes in the margin: what it has reported, what it is watching, and why it does not repeat itself" src="https://brinvik.com/claude-news/2026-11-19-claude-salgsagent-huskefil/brinvik-qdw-info-2-fil-en-1600.jpg" /></p>
+<p>What does not go into the file: a copy of the CRM, a log of every run, or the messages in full. The agent can read the CRM every day. A file that duplicates it grows quickly and drifts from the source.</p>
+<h2>What do you tell the agent?</h2>
+<p>Four lines carry most of the weight. Adapted from the instruction used in the test:</p>
+<pre><code>You wake every working day at 16:30, read the CRM and end the run one of three ways: write to [the head of sales], ask for permission to email a customer, or say nothing.
 A deal is stalled when [your rule].
 Tell [the head of sales] about each stalled deal once. Saying nothing is fine.
 You get reported.md as you left it yesterday. Hand back the whole new version before you finish.
-```
-
-The third line matters more than it looks. Saying explicitly that silence is a valid outcome gives the agent permission to stop. In the test, though, permission was not enough on its own: the agent without the file had the same line and still wrote every day, because nothing in front of it showed what it had already said, and it did not work that out from its own day counts.
-
-The last line is the one that makes the file work. Read first, write last, and always the whole file, so nothing is lost between runs.
-
-## How do you end each run so you can check it?
-
-With a tool call rather than free text. In the test every run ended with one call to a tool called `end_run`, whose outcome field had exactly three values matching the guide's three endings: send, ask or nothing. It also had a list of the deals the message was about.
-
-That list is what lets you check the agent. Compare it each day with what your stall rule says, and you can count new reports, repeats and false alarms without reading a single message. Do this for two weeks on your own historical data before the agent writes to anyone.
-
-## What should you test before going live?
-
-Three numbers, against your own pipeline:
-
-- **Days with a message against days with news.** In the test, the ideal was 4 of 10. The agent without the file hit 10, the one with it hit 4.
-- **Repeats.** Any repeat without a change is noise. The file took it from 16 per run to 0.
-- **False alarms on your known edge cases.** Holidays, booked meetings, the second contact at a customer, early-stage deals. Build a few of each into the test data on purpose.
-
-Run each version more than once. The test ran each three times, and all three gave the same days and the same deals, which is reassuring but still only three runs.
-
-## Who should own the rule and the file?
-
-The rule belongs to the head of sales. It encodes a judgement about the pipeline, how long silence is acceptable and what counts as a customer answering, and the agent should never be the one to change it. Keep it in the instruction, not in the memory file, and change it only by editing the instruction.
-
-The file belongs to the agent. In the test, only the agent wrote in it, and the file said so in its first line. That matters for two reasons. If people edit it, the agent can no longer trust that what it reads is what it said. And if the file becomes a place where the team leaves notes, it grows into a second CRM, which is exactly what it should not be.
-
-A person should still read it now and then. It is short, it is plain text, and it shows at a glance what the agent believes it has told the head of sales. If that ever disagrees with what she remembers receiving, you have found a problem to fix before it costs a deal.
-
-## What does it cost, and what is still untested?
-
-The file costs a little: the agent rewrites it every day, so a daily run cost 3.3 US cents with the file against 2.6 without, with Claude Sonnet 5.5 at list price. The whole test, 60 calls to Sonnet in a GitHub workflow with no API key, cost 1.77 US dollars.
-
-Three things the test did not cover. The agent was handed the whole CRM each day; a real one has to query it. The rule was handed to it ready-made; agreeing the rule is often the hard part in a real team. And the third ending, asking a person before emailing a customer, was never used in any of the 60 daily runs, so that path is untried. The guide says permissions are where always-on agents carry the most risk, so test it separately before you switch it on.
-
-The full write-up, with a demo where you can step through all ten days and read every message, is [the memory file test for AI agents for sales](<a href="https://brinvik.com/en/journal/ai-agents-for-sales-memory-file-claude?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-11-19-claude-salgsagent-huskefil&amp;utm_content=github_pages-en" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/journal/ai-agents-for-sales-memory-file-claude?utm_source=github_pages&utm_medium=article&utm_campaign=2026-11-19-claude-salgsagent-huskefil&utm_content=github_pages-en</a>) on brinvik.com, and there is [a Danish version of the same test](<a href="https://brinvik.com/da/journal/ai-salgsagent-huskefil-claude?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-11-19-claude-salgsagent-huskefil&amp;utm_content=github_pages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/journal/ai-salgsagent-huskefil-claude?utm_source=github_pages&utm_medium=article&utm_campaign=2026-11-19-claude-salgsagent-huskefil&utm_content=github_pages-da)</a>. If you would like help writing the rule with your team and testing an agent on your own deals, that is part of [my AI advisory for sales teams](<a href="https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-11-19-claude-salgsagent-huskefil&amp;utm_content=github_pages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&utm_medium=article&utm_campaign=2026-11-19-claude-salgsagent-huskefil&utm_content=github_pages-service)</a>.<hr><ul><li><a href="https://local.google.com/place?id=1540968194272171033&amp;use=posts&amp;lpsid=CAIQACoeChxtc3BfaDpHbThsVmxsWm95d3ZLc0JxbTFTbkFR" target="_blank" rel="noopener noreferrer">https://local.google.com/place?id=1540968194272171033&amp;use=posts&amp;lpsid=CAIQACoeChxtc3BfaDpHbThsVmxsWm95d3ZLc0JxbTFTbkFR</a></li><li><a href="https://njump.me/nevent1qgswedmqdh5xep96ntzr8wr6plcmx2jl920v2mx3rmy6g5tz5mtxmwqpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhgqg0waehxw309ahx7um5wghx6mmdqyxhwumn8ghj7mn0wvhxcmmvqqs0msme9dthsarmr5v65qv289ccp2jzycw9m7sxr2xnwx0h57kyxpg4879f6" target="_blank" rel="noopener noreferrer">https://njump.me/nevent1qgswedmqdh5xep96ntzr8wr6plcmx2jl920v2mx3rmy6g5tz5mtxmwqpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhgqg0waehxw309ahx7um5wghx6mmdqyxhwumn8ghj7mn0wvhxcmmvqqs0msme9dthsarmr5v65qv289ccp2jzycw9m7sxr2xnwx0h57kyxpg4879f6</a></li><li><a href="https://docs.google.com/document/d/1iyheF8RfcndtgDMXdNp785JYGLOiQN7GppSuT50Yp-Q/view" target="_blank" rel="noopener noreferrer">https://docs.google.com/document/d/1iyheF8RfcndtgDMXdNp785JYGLOiQN7GppSuT50Yp-Q/view</a></li><li><a href="https://docs.google.com/presentation/d/12OCYiH5j1H--xVoT3z1scLvekLQ-81FWyYWQDQSLyIc/view" target="_blank" rel="noopener noreferrer">https://docs.google.com/presentation/d/12OCYiH5j1H--xVoT3z1scLvekLQ-81FWyYWQDQSLyIc/view</a></li></ul>
+</code></pre>
+<p>The third line matters more than it looks. Saying explicitly that silence is a valid outcome gives the agent permission to stop. In the test, though, permission was not enough on its own: the agent without the file had the same line and still wrote every day, because nothing in front of it showed what it had already said, and it did not work that out from its own day counts.</p>
+<p>The last line is the one that makes the file work. Read first, write last, and always the whole file, so nothing is lost between runs.</p>
+<h2>How do you end each run so you can check it?</h2>
+<p>With a tool call rather than free text. In the test every run ended with one call to a tool called <code>end_run</code>, whose outcome field had exactly three values matching the guide's three endings: send, ask or nothing. It also had a list of the deals the message was about.</p>
+<p>That list is what lets you check the agent. Compare it each day with what your stall rule says, and you can count new reports, repeats and false alarms without reading a single message. Do this for two weeks on your own historical data before the agent writes to anyone.</p>
+<h2>What should you test before going live?</h2>
+<p>Three numbers, against your own pipeline:</p>
+<ul>
+<li><strong>Days with a message against days with news.</strong> In the test, the ideal was 4 of 10. The agent without the file hit 10, the one with it hit 4.</li>
+<li><strong>Repeats.</strong> Any repeat without a change is noise. The file took it from 16 per run to 0.</li>
+<li><strong>False alarms on your known edge cases.</strong> Holidays, booked meetings, the second contact at a customer, early-stage deals. Build a few of each into the test data on purpose.</li>
+</ul>
+<p>Run each version more than once. The test ran each three times, and all three gave the same days and the same deals, which is reassuring but still only three runs.</p>
+<h2>Who should own the rule and the file?</h2>
+<p>The rule belongs to the head of sales. It encodes a judgement about the pipeline, how long silence is acceptable and what counts as a customer answering, and the agent should never be the one to change it. Keep it in the instruction, not in the memory file, and change it only by editing the instruction.</p>
+<p>The file belongs to the agent. In the test, only the agent wrote in it, and the file said so in its first line. That matters for two reasons. If people edit it, the agent can no longer trust that what it reads is what it said. And if the file becomes a place where the team leaves notes, it grows into a second CRM, which is exactly what it should not be.</p>
+<p>A person should still read it now and then. It is short, it is plain text, and it shows at a glance what the agent believes it has told the head of sales. If that ever disagrees with what she remembers receiving, you have found a problem to fix before it costs a deal.</p>
+<h2>What does it cost, and what is still untested?</h2>
+<p>The file costs a little: the agent rewrites it every day, so a daily run cost 3.3 US cents with the file against 2.6 without, with Claude Sonnet 5.5 at list price. The whole test, 60 calls to Sonnet in a GitHub workflow with no API key, cost 1.77 US dollars.</p>
+<p>Three things the test did not cover. The agent was handed the whole CRM each day; a real one has to query it. The rule was handed to it ready-made; agreeing the rule is often the hard part in a real team. And the third ending, asking a person before emailing a customer, was never used in any of the 60 daily runs, so that path is untried. The guide says permissions are where always-on agents carry the most risk, so test it separately before you switch it on.</p>
+<p>The full write-up, with a demo where you can step through all ten days and read every message, is <a href="https://brinvik.com/en/journal/ai-agents-for-sales-memory-file-claude?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-11-19-claude-salgsagent-huskefil&amp;utm_content=github_pages-en">the memory file test for AI agents for sales</a> on brinvik.com, and there is <a href="https://brinvik.com/da/journal/ai-salgsagent-huskefil-claude?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-11-19-claude-salgsagent-huskefil&amp;utm_content=github_pages-da">a Danish version of the same test</a>. If you would like help writing the rule with your team and testing an agent on your own deals, that is part of <a href="https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-11-19-claude-salgsagent-huskefil&amp;utm_content=github_pages-service">my AI advisory for sales teams</a>.</p>
 </article>
 </main>
 </body>
