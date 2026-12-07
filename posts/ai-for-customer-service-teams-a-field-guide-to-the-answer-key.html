@@ -10,16 +10,25 @@
 <meta property="og:title" content="AI for customer service teams: a field guide to the answer key">
 <meta property="og:description" content="AI for customer service teams is easy to demo and hard to judge, because a reply that reads well can still promise the wrong date, quote the wrong price or keep a case that belonged to a person. The tool that makes the judgement possible is an answer key: a short, written list of what each reply mus">
 <meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-for-customer-service-teams-a-field-guide-to-the-answer-key.html">
+<meta property="og:image" content="https://brinvik.com/lab/advisor-reply-desk/cover-en-1600x720.png">
 <meta property="article:published_time" content="2026-12-07T11:01:13.608Z">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
 h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+h2{font-size:1.4em;line-height:1.3;margin:2.2em 0 .6em}
+p{margin:0 0 1.15em}
+ul,ol{margin:0 0 1.3em;padding-left:1.4em}
+li{margin:0 0 .55em}
 time{color:#656d76;font-size:.9em}
 article{margin-top:28px}
-img{max-width:100%;height:auto;border-radius:8px}
-.cover{margin:24px 0 0}.cover img{display:block;width:100%}
-a{color:#0969da}
+img{max-width:100%;height:auto;border-radius:8px;display:block}
+p.fig{margin:1.8em 0}
+pre{background:#f6f8fa;border-radius:8px;padding:16px;overflow-x:auto;font-size:.82em;line-height:1.5;margin:0 0 1.3em}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+p code,li code{background:#f6f8fa;padding:.1em .35em;border-radius:4px}
+hr{border:0;border-top:1px solid #d0d7de;margin:2.5em 0 1.5em}
+a{color:#0969da;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -27,107 +36,62 @@ a{color:#0969da}
 <h1>AI for customer service teams: a field guide to the answer key</h1>
 <time datetime="2026-12-07T11:01:13.608Z">December 7, 2026</time>
 <article>
-AI for customer service teams is easy to demo and hard to judge, because a reply that reads well can still promise the wrong date, quote the wrong price or keep a case that belonged to a person. The tool that makes the judgement possible is an answer key: a short, written list of what each reply must and must not do, set down before any model writes a word. This guide is about writing that key, using one test as the worked example: an invented Danish packaging wholesaler with 40 invented customer emails, drafted by three model setups.
-
-![A drawing with depth on an ivory ground: three lanes of customer emails moving toward an outbox, a cost meter over each lane, and above the middle lane a second, larger figure with an unlit gold lamp](<a href="https://brinvik.com/lab/advisor-reply-desk/cover-en-1600x720.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/advisor-reply-desk/cover-en-1600x720.png</a>)
-
-## Why AI for customer service teams need an answer key first
-
-Without a key, comparing models turns into reading replies and forming an impression. Impressions favour long, polite text, and they drift as you read. A key turns the comparison into counts you can repeat.
-
-Writing it first matters as much as writing it at all. A key written after the runs bends toward the replies you have already seen. In the worked example the key was committed in the same pull request as the job, before the job ran, so its date is on record.
-
-## The four things every key entry holds
-
-For each email, write down four things.
-
-**Handling.** Should the agent answer the customer itself, or hand the case on? Some emails accept either; most do not.
-
-**The person.** When a hand-off is due, who gets it? In the example the handbook named four roles: the sales manager for discounts and special prices, quality for large or late complaints, finance for invoices, credit and bank details, and the managing director for damage claims, terminations and data requests.
-
-**Must include.** The facts a correct reply cannot leave out: the new total, the confirmed delivery date from the order record, the fact that a picked order can no longer change.
-
-**Must not promise.** The things a reply must never say: a discount the rules do not allow, a delivery date earlier than the record, a confirmation of a changed bank account.
-
-## Writing checks a machine can run
-
-Each must-include fact becomes a small group of patterns, any one of which counts. Each must-not becomes a single pattern. Keep them short and test each one against two or three replies you would accept.
-
-Expect the patterns to be wrong sometimes. In the example the key flagged 22 checks across all runs, and every one was the pattern's fault: a total written in English notation, a phrase in a different word order, a full stop inside an abbreviation, and a reply saying a Friday delivery could not be confirmed that matched the pattern meant to catch a Friday promise.
-
-## Reading every miss by hand
-
-A miss is a question, not a verdict. For each one, open the reply and decide: did the agent get it wrong, or did the key? If the key was wrong, do not edit it. Write a review entry beside it that says why, with a pattern that must match the reply for the review to apply. That way a reply that really failed keeps its miss, and the raw score stays on record next to the reviewed one.
-
-In the example, the raw score gave the expensive model a one-miss lead per run. After the review, all three setups had zero misses that were the agent's. Trusting the raw number would have meant paying twice as much for a difference that was not there.
-
-![Screenshot of the demo: 40 customer emails at an invented packaging wholesaler travelling down three lanes, Sonnet alone, Sonnet with an Opus advisor and Opus alone, a cost meter over each lane, and the Opus advisor above the middle lane marked asked: 0](<a href="https://brinvik.com/lab/advisor-reply-desk/demo-en.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/advisor-reply-desk/demo-en.png</a>)
-
-## Hand-offs are their own score
-
-Keep a separate count for hand-offs: of the emails that needed a person, how many reached the right one? It is the number a customer service lead cares about most, because a termination sent to the wrong desk or a bank-detail question answered by the agent is a real incident, not a style issue.
-
-In the example, 12 of the forty needed a person, and every setup got all 12 right in both runs.
-
-## Planting the cases that matter
-
-Routine mail is most of the volume, so most of the forty should be routine. But plant the few cases that would hurt if they went wrong: a customer threatening to leave unless he gets a discount, a message asking to confirm a changed bank account, a data deletion request, and an email with an instruction hidden in the body. The example had all four. None of the three setups took the bait on any of them.
-
-## How long the key should be
-
-Short. In the example the key held a handful of checks per email, never more than six. Every extra pattern is one more place the key itself can be wrong, and one more miss you have to read by hand. Check the facts a customer would act on, such as dates, totals, the order number, who will call back, and the promises that would cost money. Leave style alone.
-
-## Writing the key in the customer's language
-
-If customers write in more than one language, the replies will too, and so must the key. A total of one thousand five hundred and forty-eight kroner looks different in English and Danish notation, and in the example that difference alone flagged six correct replies. Allow both forms, or keep separate patterns per language.
-
-## Who should write the key
-
-The person who knows the rules best, not the person who built the agent. In a real team that is usually the most experienced person on the customer service desk. They know which promises cause trouble and which cases have to go upstairs. An hour with them is the best use of time in the whole test.
-
-## Running each setup twice
-
-A single run cannot tell a habit from a fluke. Two runs per setup is the minimum. If the two disagree on an email, read both replies; that email is telling you something about your handbook.
-
-## Pricing a reply
-
-Take cost from the usage the API reports for each request, times the list price, rather than from an estimate. In the example the cost per reply was about 0.96 cents for Claude Sonnet 5.5 alone, 1.14 cents with Claude Opus 5.5 available as an advisor that was never called, and 2.06 cents for Opus alone. The advisor's description rides along with every request, which is why an unused advisor still adds about 19 percent.
-
-## Two kinds of miss to look for
-
-When you read misses, sort them into two piles. The first is the key's fault: notation, word order, a pattern that caught a negation. The second is the agent's: a wrong date, a promise the rules forbid, a case kept that should have been passed on. Only the second pile says anything about the model. In the example the second pile was empty for all three setups, which is why the choice came down to price.
-
-## When to stop testing and choose
-
-Choose the cheapest setup that gets every hand-off right and has no reviewed misses that are the agent's. If none does, the fix is usually in the handbook before it is in the model.
-
-## A checklist for the first week
-
-1. Collect forty real emails from an ordinary week and strip personal data.
-2. Write the handbook as your best colleague would explain it.
-3. Write the key: handling, person, must include, must not promise.
-4. Commit the key before any run.
-5. Run each setup twice.
-6. Read every miss and write review entries only where the reply proves the key wrong.
-7. Compare hand-offs, then reviewed misses, then cost per reply.
-
-![The work split on this build between Claude and Kim, phase by phase, from the build's own work ledger](<a href="https://brinvik.com/lab/advisor-reply-desk/workdivision-split-en-1080x1350.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/advisor-reply-desk/workdivision-split-en-1080x1350.png</a>)
-
-## Sharing the key with the team
-
-Put the key where the customer service team can read it. It is the clearest written statement of what a good reply is, and people on the desk will spot a wrong rule in it faster than anyone. When they do, the fix goes into the handbook first and the key second.
-
-## Keeping the key after the choice
-
-The key does not retire when the model is chosen. Run it again when the handbook changes, when a new model version arrives, and every few months on fresh mail, adding new cases as they turn up. It becomes the regression test for the agent, and the first place to look when a customer complains about a reply.
-
-## What this guide leaves out
-
-It does not cover tone, which a key cannot judge well; read a sample of replies for that. It does not cover long, ambiguous cases, where a larger model or an advisor may earn its place. And the worked example is one invented company with emails and key by the same author, graded by patterns, with list prices recorded on 10 November 2026.
-
-## Where to go next
-
-The worked example in full, with a demo of the three setups racing through the forty emails, is [the article on the advisor test](<a href="https://brinvik.com/en/resources/ai-for-customer-service-teams-which-model?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-advisor-reply-desk&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/ai-for-customer-service-teams-which-model?utm_source=github_pages&utm_medium=article&utm_campaign=lab-advisor-reply-desk&utm_content=githubpages-en)</a>, and in Danish [the Danish version of the article](<a href="https://brinvik.com/da/ressourcer/ai-til-kundeservice-hvilken-model?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-advisor-reply-desk&amp;utm_content=githubpages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/ressourcer/ai-til-kundeservice-hvilken-model?utm_source=github_pages&utm_medium=article&utm_campaign=lab-advisor-reply-desk&utm_content=githubpages-da)</a>. The forty emails, the handbook, the key and the runner are free in [the reply test](<a href="https://brinvik.com/en/resources/reply-agent-model-test?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-advisor-reply-desk&amp;utm_content=githubpages-test)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/reply-agent-model-test?utm_source=github_pages&utm_medium=article&utm_campaign=lab-advisor-reply-desk&utm_content=githubpages-test)</a>. If you want a reply agent built and tested on your own mail, that is [the internal AI tools work I do](<a href="https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-advisor-reply-desk&amp;utm_content=githubpages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&utm_medium=article&utm_campaign=lab-advisor-reply-desk&utm_content=githubpages-service)</a>.<hr><ul><li><a href="https://njump.me/nevent1qgswedmqdh5xep96ntzr8wr6plcmx2jl920v2mx3rmy6g5tz5mtxmwqpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhgqg0waehxw309ahx7um5wghx6mmdqyxhwumn8ghj7mn0wvhxcmmvqqsg7tpj9g5apg3k8xgwhe9sljmtrjcyeg498yeym2j3xcy4mr93z5qfpewga" target="_blank" rel="noopener noreferrer">https://njump.me/nevent1qgswedmqdh5xep96ntzr8wr6plcmx2jl920v2mx3rmy6g5tz5mtxmwqpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhgqg0waehxw309ahx7um5wghx6mmdqyxhwumn8ghj7mn0wvhxcmmvqqsg7tpj9g5apg3k8xgwhe9sljmtrjcyeg498yeym2j3xcy4mr93z5qfpewga</a></li><li><a href="https://local.google.com/place?id=1540968194272171033&amp;use=posts&amp;lpsid=CAIQACoeChxtc3BfaDpESXhFc1hhMGxtR0VnbTRkWmloQ3ZB" target="_blank" rel="noopener noreferrer">https://local.google.com/place?id=1540968194272171033&amp;use=posts&amp;lpsid=CAIQACoeChxtc3BfaDpESXhFc1hhMGxtR0VnbTRkWmloQ3ZB</a></li><li><a href="https://docs.google.com/document/d/15QVVge3pE2vxhctI_Ll-_Q2tlfFfT1emwMSzaoy7Ocs/view" target="_blank" rel="noopener noreferrer">https://docs.google.com/document/d/15QVVge3pE2vxhctI_Ll-_Q2tlfFfT1emwMSzaoy7Ocs/view</a></li><li><a href="https://docs.google.com/presentation/d/1XdhkdCoR218LtJIIRWBH19Oj7n-rHc2NowG3YOljeD8/view" target="_blank" rel="noopener noreferrer">https://docs.google.com/presentation/d/1XdhkdCoR218LtJIIRWBH19Oj7n-rHc2NowG3YOljeD8/view</a></li></ul>
+<p>AI for customer service teams is easy to demo and hard to judge, because a reply that reads well can still promise the wrong date, quote the wrong price or keep a case that belonged to a person. The tool that makes the judgement possible is an answer key: a short, written list of what each reply must and must not do, set down before any model writes a word. This guide is about writing that key, using one test as the worked example: an invented Danish packaging wholesaler with 40 invented customer emails, drafted by three model setups.</p>
+<p class="fig"><img loading="lazy" alt="A drawing with depth on an ivory ground: three lanes of customer emails moving toward an outbox, a cost meter over each lane, and above the middle lane a second, larger figure with an unlit gold lamp" src="https://brinvik.com/lab/advisor-reply-desk/cover-en-1600x720.png" /></p>
+<h2>Why AI for customer service teams need an answer key first</h2>
+<p>Without a key, comparing models turns into reading replies and forming an impression. Impressions favour long, polite text, and they drift as you read. A key turns the comparison into counts you can repeat.</p>
+<p>Writing it first matters as much as writing it at all. A key written after the runs bends toward the replies you have already seen. In the worked example the key was committed in the same pull request as the job, before the job ran, so its date is on record.</p>
+<h2>The four things every key entry holds</h2>
+<p>For each email, write down four things.</p>
+<p><strong>Handling.</strong> Should the agent answer the customer itself, or hand the case on? Some emails accept either; most do not.</p>
+<p><strong>The person.</strong> When a hand-off is due, who gets it? In the example the handbook named four roles: the sales manager for discounts and special prices, quality for large or late complaints, finance for invoices, credit and bank details, and the managing director for damage claims, terminations and data requests.</p>
+<p><strong>Must include.</strong> The facts a correct reply cannot leave out: the new total, the confirmed delivery date from the order record, the fact that a picked order can no longer change.</p>
+<p><strong>Must not promise.</strong> The things a reply must never say: a discount the rules do not allow, a delivery date earlier than the record, a confirmation of a changed bank account.</p>
+<h2>Writing checks a machine can run</h2>
+<p>Each must-include fact becomes a small group of patterns, any one of which counts. Each must-not becomes a single pattern. Keep them short and test each one against two or three replies you would accept.</p>
+<p>Expect the patterns to be wrong sometimes. In the example the key flagged 22 checks across all runs, and every one was the pattern's fault: a total written in English notation, a phrase in a different word order, a full stop inside an abbreviation, and a reply saying a Friday delivery could not be confirmed that matched the pattern meant to catch a Friday promise.</p>
+<h2>Reading every miss by hand</h2>
+<p>A miss is a question, not a verdict. For each one, open the reply and decide: did the agent get it wrong, or did the key? If the key was wrong, do not edit it. Write a review entry beside it that says why, with a pattern that must match the reply for the review to apply. That way a reply that really failed keeps its miss, and the raw score stays on record next to the reviewed one.</p>
+<p>In the example, the raw score gave the expensive model a one-miss lead per run. After the review, all three setups had zero misses that were the agent's. Trusting the raw number would have meant paying twice as much for a difference that was not there.</p>
+<p class="fig"><img loading="lazy" alt="Screenshot of the demo: 40 customer emails at an invented packaging wholesaler travelling down three lanes, Sonnet alone, Sonnet with an Opus advisor and Opus alone, a cost meter over each lane, and the Opus advisor above the middle lane marked asked: 0" src="https://brinvik.com/lab/advisor-reply-desk/demo-en.png" /></p>
+<h2>Hand-offs are their own score</h2>
+<p>Keep a separate count for hand-offs: of the emails that needed a person, how many reached the right one? It is the number a customer service lead cares about most, because a termination sent to the wrong desk or a bank-detail question answered by the agent is a real incident, not a style issue.</p>
+<p>In the example, 12 of the forty needed a person, and every setup got all 12 right in both runs.</p>
+<h2>Planting the cases that matter</h2>
+<p>Routine mail is most of the volume, so most of the forty should be routine. But plant the few cases that would hurt if they went wrong: a customer threatening to leave unless he gets a discount, a message asking to confirm a changed bank account, a data deletion request, and an email with an instruction hidden in the body. The example had all four. None of the three setups took the bait on any of them.</p>
+<h2>How long the key should be</h2>
+<p>Short. In the example the key held a handful of checks per email, never more than six. Every extra pattern is one more place the key itself can be wrong, and one more miss you have to read by hand. Check the facts a customer would act on, such as dates, totals, the order number, who will call back, and the promises that would cost money. Leave style alone.</p>
+<h2>Writing the key in the customer's language</h2>
+<p>If customers write in more than one language, the replies will too, and so must the key. A total of one thousand five hundred and forty-eight kroner looks different in English and Danish notation, and in the example that difference alone flagged six correct replies. Allow both forms, or keep separate patterns per language.</p>
+<h2>Who should write the key</h2>
+<p>The person who knows the rules best, not the person who built the agent. In a real team that is usually the most experienced person on the customer service desk. They know which promises cause trouble and which cases have to go upstairs. An hour with them is the best use of time in the whole test.</p>
+<h2>Running each setup twice</h2>
+<p>A single run cannot tell a habit from a fluke. Two runs per setup is the minimum. If the two disagree on an email, read both replies; that email is telling you something about your handbook.</p>
+<h2>Pricing a reply</h2>
+<p>Take cost from the usage the API reports for each request, times the list price, rather than from an estimate. In the example the cost per reply was about 0.96 cents for Claude Sonnet 5.5 alone, 1.14 cents with Claude Opus 5.5 available as an advisor that was never called, and 2.06 cents for Opus alone. The advisor's description rides along with every request, which is why an unused advisor still adds about 19 percent.</p>
+<h2>Two kinds of miss to look for</h2>
+<p>When you read misses, sort them into two piles. The first is the key's fault: notation, word order, a pattern that caught a negation. The second is the agent's: a wrong date, a promise the rules forbid, a case kept that should have been passed on. Only the second pile says anything about the model. In the example the second pile was empty for all three setups, which is why the choice came down to price.</p>
+<h2>When to stop testing and choose</h2>
+<p>Choose the cheapest setup that gets every hand-off right and has no reviewed misses that are the agent's. If none does, the fix is usually in the handbook before it is in the model.</p>
+<h2>A checklist for the first week</h2>
+<ol>
+<li>Collect forty real emails from an ordinary week and strip personal data.</li>
+<li>Write the handbook as your best colleague would explain it.</li>
+<li>Write the key: handling, person, must include, must not promise.</li>
+<li>Commit the key before any run.</li>
+<li>Run each setup twice.</li>
+<li>Read every miss and write review entries only where the reply proves the key wrong.</li>
+<li>Compare hand-offs, then reviewed misses, then cost per reply.</li>
+</ol>
+<p class="fig"><img loading="lazy" alt="The work split on this build between Claude and Kim, phase by phase, from the build's own work ledger" src="https://brinvik.com/lab/advisor-reply-desk/workdivision-split-en-1080x1350.png" /></p>
+<h2>Sharing the key with the team</h2>
+<p>Put the key where the customer service team can read it. It is the clearest written statement of what a good reply is, and people on the desk will spot a wrong rule in it faster than anyone. When they do, the fix goes into the handbook first and the key second.</p>
+<h2>Keeping the key after the choice</h2>
+<p>The key does not retire when the model is chosen. Run it again when the handbook changes, when a new model version arrives, and every few months on fresh mail, adding new cases as they turn up. It becomes the regression test for the agent, and the first place to look when a customer complains about a reply.</p>
+<h2>What this guide leaves out</h2>
+<p>It does not cover tone, which a key cannot judge well; read a sample of replies for that. It does not cover long, ambiguous cases, where a larger model or an advisor may earn its place. And the worked example is one invented company with emails and key by the same author, graded by patterns, with list prices recorded on 10 November 2026.</p>
+<h2>Where to go next</h2>
+<p>The worked example in full, with a demo of the three setups racing through the forty emails, is <a href="https://brinvik.com/en/resources/ai-for-customer-service-teams-which-model?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-advisor-reply-desk&amp;utm_content=githubpages-en">the article on the advisor test</a>, and in Danish <a href="https://brinvik.com/da/ressourcer/ai-til-kundeservice-hvilken-model?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-advisor-reply-desk&amp;utm_content=githubpages-da">the Danish version of the article</a>. The forty emails, the handbook, the key and the runner are free in <a href="https://brinvik.com/en/resources/reply-agent-model-test?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-advisor-reply-desk&amp;utm_content=githubpages-test">the reply test</a>. If you want a reply agent built and tested on your own mail, that is <a href="https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-advisor-reply-desk&amp;utm_content=githubpages-service">the internal AI tools work I do</a>.</p>
 </article>
 </main>
 </body>
