@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI workshop for sales teams: build a practice buyer from your lost deals</title>
+<meta name="description" content="An AI workshop for sales teams can produce something more useful than a list of prompts: a buyer your sellers can practise on. This guide shows how to turn the deals you lost into a playable practice call, using a free prompt and a free game file. It also covers the part most guides skip, which is g">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-workshop-for-sales-teams-build-a-practice-buyer-from-your-lost-deal.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI workshop for sales teams: build a practice buyer from your lost deals">
+<meta property="og:description" content="An AI workshop for sales teams can produce something more useful than a list of prompts: a buyer your sellers can practise on. This guide shows how to turn the deals you lost into a playable practice call, using a free prompt and a free game file. It also covers the part most guides skip, which is g">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-workshop-for-sales-teams-build-a-practice-buyer-from-your-lost-deal.html">
+<meta property="article:published_time" content="2026-12-09T13:05:03.947Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>AI workshop for sales teams: build a practice buyer from your lost deals</h1>
+<time datetime="2026-12-09T13:05:03.947Z">December 9, 2026</time>
+<article>
+<p>An AI workshop for sales teams can produce something more useful than a list of prompts: a buyer your sellers can practise on. This guide shows how to turn the deals you lost into a playable practice call, using a free prompt and a free game file. It also covers the part most guides skip, which is getting real objections out of your CRM without your customers' names coming along.</p>
+
+<p>The starting point is The Hard Buyer, a sales call that runs in a browser. You have ten minutes with Henrik, head of finance at Stenvad Fragt ApS, an invented freight company with 45 people. Each turn you pick one of three replies. His patience goes up when you ask well and down when you pitch. Eight tiles under him, one for each letter in MEDDPICC, light up only when he says something that belongs to them. Nothing in it is real, and the game says so.</p>
+
+
+
+<h2>Why build your own buyer at all?</h2>
+
+<p>Henrik is a good opponent, but he is not your buyer. He works in freight, he worries about invoices, and his IT review took six weeks last time. Your sellers meet other people with other reasons to say no. A practice call teaches the most when the objections in it are the ones your team actually hears.</p>
+
+<p>The other reason is that writing the buyer is itself the training. To fill in the prompt, someone has to say what the economic buyer looks like in your deals, what the paper process usually involves and why deals stall. Teams that have never written that down find out quickly how much they disagree.</p>
+
+<h2>What MEDDPICC asks you to know</h2>
+
+<p>MEDDPICC is a way to qualify a B2B deal on eight points. The game uses all eight, and so does the prompt.</p>
+
+<ul>
+<li><b>Metrics:</b> how many, how often, and what it costs today.</li>
+<li><b>Economic buyer:</b> who signs, and above what amount.</li>
+<li><b>Decision criteria:</b> what a product must do before they will look at it.</li>
+<li><b>Decision process:</b> the steps, and the date that matters, such as a budget deadline.</li>
+<li><b>Paper process:</b> legal, IT, security or data processing steps, and how long they took last time.</li>
+<li><b>Identify pain:</b> what goes wrong today, in the buyer's own words.</li>
+<li><b>Champion:</b> what it would take for someone inside to carry it forward.</li>
+<li><b>Competition:</b> what they tried, what else they could buy, and the option of doing nothing.</li>
+</ul>
+
+<p>In Henrik's call, Metrics sounds like this: about 1,400 invoices a month, three percent of them wrong, and 212,000 kroner found last year that should never have been paid. Decision process sounds like this: the proposal has to be with Lise before 15 November, or it waits until March. Your buyer needs one fact like that per letter.</p>
+
+<h2>Step 1: pick the deals</h2>
+
+<p>Start with lost deals and stalled deals, not won ones. A won deal tells you what worked once. A lost deal tells you where the buyer's resistance actually sat. Five to ten deals from the same segment is enough. Mixing segments gives you a buyer who is a bit of everyone and sounds like no one.</p>
+
+<p>For each deal, look for three things in the notes, emails and call summaries:</p>
+
+<ul>
+<li>The objection the buyer actually said, in roughly their words.</li>
+<li>The moment the deal changed direction, if anyone wrote it down.</li>
+<li>Which of the eight letters was never answered. That is often the real reason it was lost.</li>
+</ul>
+
+<h2>Step 2: take the names out before anything reaches Claude</h2>
+
+<p>This is the step that decides whether the exercise is safe to run. CRM notes are full of personal data: names, job titles, phone numbers, remarks about people. None of it is needed to write a practice buyer, and none of it should go into a prompt.</p>
+
+<p>Do the cleaning by hand or with a tool you trust, before you paste anything:</p>
+
+<ul>
+<li>Replace every person's name with a role: "the CFO", "their IT partner".</li>
+<li>Replace company names with an industry and a size: "a logistics firm, about 50 people".</li>
+<li>Round numbers that could identify a deal. "About 1,400 a month" is as useful as the exact count.</li>
+<li>Remove anything about a person's health, private life or opinions of colleagues. It does not belong in a training file.</li>
+</ul>
+
+<p>The prompt itself enforces the next layer. It asks for an invented company that must not belong to a real company, and it states that everything about the buyer is fiction, including every number. Your real deals shape the objections. They should not be recognisable in the result.</p>
+
+
+
+<h2>Step 3: fill in the prompt</h2>
+
+<p>The prompt is free to download from the article, next to the game and the dialogue tree. It has square brackets for the parts you supply:</p>
+
+<ul>
+<li>The buyer: a name, a role, an industry, a size and a country.</li>
+<li>What the seller sells, in one plain sentence.</li>
+<li>One fact for each of the eight letters, written from your cleaned deal notes.</li>
+<li>The two languages the call should be written in.</li>
+</ul>
+
+<p>The rest is already specified. The buyer talks in short, dry sentences, is allergic to buzzwords, warms up when asked about his numbers, process and people, and cools down when pitched or rushed to a demo. The tree has at least 40 nodes and about ten turns from the opening line to an ending. Every node has three replies, usually one good, one tempting but wrong and one middling, with the good one moved around so it does not always sound the same.</p>
+
+<p>Patience moves on a fixed scale: roughly +5 for a good question, 0 for neutral, -10 to -30 for pitching or pushing, and -40 for ignoring a clear no. There are three endings: a meeting booked with the right people, the polite no of "send me some material", and a hang-up.</p>
+
+<h2>Step 4: make Claude check its own tree</h2>
+
+<p>The last paragraph of the prompt is easy to skip and matters most. Before it answers, Claude has to check four things: every link in the tree points at a part that exists, every part can be reached from the opening line, all three endings can be reached, and at least one road to a booked meeting takes no more than ten turns.</p>
+
+<p>Henrik's own tree went through a stricter version of that before release. A test walked every combination of position, patience and lit letters a player can reach, 7,799 of them, and confirmed that all 42 points in the conversation can be reached. You do not need to repeat that for a workshop. You do need the self-check, because a tree with a broken link stops halfway through a practice call, and that is the moment a sceptical seller stops taking the exercise seriously.</p>
+
+<h2>Step 5: play it, or read it aloud</h2>
+
+<p>There are two ways to use the result, and the second needs no code at all.</p>
+
+<p>The first is to drop it into the game. The whole game is a single file that opens with no internet. The dialogue tree sits inside the page in one marked block, and the game reads nothing else. Replace Henrik's tree with yours, and your team is playing its own buyer. Because the game makes no call to Claude while it runs and stores nothing, the practice call itself sends no data anywhere.</p>
+
+<p>The second is to print the tree and read it aloud with a colleague, one person playing the buyer. That is most of the value. It also gives you the one thing the game cannot: a voice. The game cannot hear tone, silence or timing, and those decide a lot of real calls. A read-aloud round covers that gap.</p>
+
+<h2>What a good practice buyer teaches</h2>
+
+<p>Henrik's call shows the patterns to copy into your own buyer.</p>
+
+<ul>
+<li><b>Asking is not the same as finding out.</b> A letter lights only through the buyer's own words. Sellers often feel they covered a topic because they asked. The tiles show the difference.</li>
+<li><b>A bad opening can be repaired.</b> The shortest road to a booked meeting in Henrik's call starts with the worst line in the game, a pitch about saving 40 percent of time with AI automation. It still books in ten turns, because the seller stops pitching straight away.</li>
+<li><b>Some reassurance is a trap.</b> When Henrik explains the IT review and the data processing agreement, the tempting reply is that it is just a formality. It costs patience, because a buyer who sat through six weeks of review does not hear "formality" as comfort.</li>
+<li><b>Pitching every turn ends the call fast.</b> Pick the top reply every time and Henrik is gone after four turns.</li>
+</ul>
+
+<p>Build at least one trap like that into your own buyer, taken from a real lost deal. It is usually the part sellers remember.</p>
+
+<h2>What you get at the end</h2>
+
+<p>A finished call gives a seller the facts a forecast should rest on. In Henrik's case, the proposal has to reach Lise before 15 November or it waits until March, and the IT partner and data processing agreement took six weeks last time. Together those give a close date you can defend in a pipeline review, because it comes from the buyer and not from a feeling.</p>
+
+<p>Your own buyer should do the same. If a seller can reach the booked ending without learning the date that matters, the tree is too easy. Tighten the rules so the closing question only leads to a booking when the economic buyer and the pain have been found.</p>
+
+<h2>Where to start</h2>
+
+<p>Play Henrik first. The game, a film of a whole call, the dialogue tree and the prompt are in the full write-up, <a href="https://brinvik.com/en/resources/the-hard-buyer?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-the-hard-buyer&amp;utm_content=githubpages-en">The Hard Buyer: a sales call you can play against a sceptical head of finance</a>. The Danish edition, where Henrik speaks Danish from the first line, is <a href="https://brinvik.com/da/ressourcer/den-svaere-kunde?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-the-hard-buyer&amp;utm_content=githubpages-da">Den Svære Kunde: et salgsopkald, du kan spille mod en skeptisk økonomichef</a>.</p>
+
+<p>If you would rather run the whole thing as one day with your team, from cleaning the deal notes to playing the buyer you wrote, that is what the <a href="https://brinvik.com/en/services/ai-workshop?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-the-hard-buyer&amp;utm_content=githubpages-en-service">AI workshop for sales teams</a> is built around.</p>
+</article>
+</main>
+</body>
+</html>
