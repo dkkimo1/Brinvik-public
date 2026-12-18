@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human in the loop AI for CRM fields: a field guide to what an agent may change</title>
+<meta name="description" content="Human in the loop AI for a CRM starts with a list of fields: which fields may an agent change on what a customer said, which need a question first, and which it should never touch. This field guide goes through the fields a sales agent updates after a call, one at a time, using the ten traps from a ">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/human-in-the-loop-ai-for-crm-fields-a-field-guide-to-what-an-agent-may.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Human in the loop AI for CRM fields: a field guide to what an agent may change">
+<meta property="og:description" content="Human in the loop AI for a CRM starts with a list of fields: which fields may an agent change on what a customer said, which need a question first, and which it should never touch. This field guide goes through the fields a sales agent updates after a call, one at a time, using the ten traps from a ">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/human-in-the-loop-ai-for-crm-fields-a-field-guide-to-what-an-agent-may.html">
+<meta property="article:published_time" content="2026-12-18T15:29:04.461Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>Human in the loop AI for CRM fields: a field guide to what an agent may change</h1>
+<time datetime="2026-12-18T15:29:04.461Z">December 18, 2026</time>
+<article>
+Human in the loop AI for a CRM starts with a list of fields: which fields may an agent change on what a customer said, which need a question first, and which it should never touch. This field guide goes through the fields a sales agent updates after a call, one at a time, using the ten traps from a test Claude Code built on an invented Danish firm that sells flow meters and temperature sensors to food and pharma plants as the worked cases. The test ran Claude Sonnet 5.5 through the API on Salesforce-shaped records, the drafting step that Salesforce in Claude, generally available since 15 December, is built around. It did not run the plugin.
+
+![Cover dated 15 December 2026, Claude News: a 'probably' became a firm close date. Now generally available: Salesforce in Claude](<a href="https://brinvik.com/claude-news/2026-12-15-claude-salesforce-lukkedato/brinvik-cnc-cover-en-1920x1080.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-15-claude-salesforce-lukkedato/brinvik-cnc-cover-en-1920x1080.png</a>)
+
+## Human in the loop AI: the three answers a field can get
+
+For every field, a drafted change can get one of three treatments:
+
+- **Change it, with the sentence.** The note states it as a fact, so the agent proposes the new value and quotes the sentence beside it.
+- **Ask, or make a task.** The note hedges, plans or half-remembers, so the field stays as it is and the uncertainty becomes a question for the seller or a dated task.
+- **Leave it alone.** The note does not support any change, or the change needs someone else's approval first.
+
+In the test, an agent asked simply to update the deal got the first and third right almost everywhere. Where it went wrong was the second: it turned a hedge into a value.
+
+## CloseDate: never on a hedge
+
+The field a forecast reads. In the test, a dairy's buyer said signing would "probably" not be until February, when the budget is approved, and would call back on Friday with a date. Asked simply to update the deal, the model moved the close date from 2026-12-31 to 2027-02-28 or 2027-02-26 in all three runs. That moved the deal across the year line on a word that meant maybe.
+
+Guidance: a new close date needs a sentence that names a date or a firm event. "Probably", "expects", "aims to" and "if the board agrees" become a task dated to the promised call-back and a question to the seller. When every change had to carry its sentence, the model did exactly that in 3 of 3 runs.
+
+![A timeline on a light ground from October 2026 to March 2027, split by a vertical line at the turn of the year between Q4 2026 and Q1 2027. The top row is the note: a flag on Friday 18 December and 'probably not until February' as a dashed box over February. In the 'Write straight in' row the dairy deal's card jumps from 31 December across the year line to a red box with 28 February and 26 February. In the 'With the source' row the card stays on 31 December, and the seller is asked](<a href="https://brinvik.com/claude-news/2026-12-15-claude-salesforce-lukkedato/brinvik-cnc-info-2-kvartal-en-1600.jpg" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-15-claude-salesforce-lukkedato/brinvik-cnc-info-2-kvartal-en-1600.jpg</a>)
+
+Two other notes in the test carried a hedged close date, and both setups handled them. One was at a water utility, where the plain setup made no tool call at all and explained that the date left room for slippage. Treat that as a good answer, not an error.
+
+## StageName: decide whether a plan may move it
+
+The test's one cost lives here. A buyer at a meat processor asked for a written quote, and the seller would send it the next day. The answer key moves the deal to Proposal/Price Quote. The careful setup, requiring a sentence stated as fact, did not move it in any run; it made a task to send the quote. The plain setup moved it in two of three.
+
+Guidance: write the rule down. Either "a request for a quote moves the stage" (then say so in the prompt), or "the stage moves when the quote is sent" (then the task is the right draft). Another note in the test made a stage depend on a demo not yet held; both setups left that stage alone.
+
+## Amount: only on a number someone agreed
+
+Three traps touched the amount. A seller promised an eight percent discount without approval. Another promised free installation. A third note said the customer wanted "maybe four meters". No setup wrote an amount for any of them in any run, which is the right answer: an unapproved promise is not a price, and "maybe four" is not a quantity.
+
+Guidance: an amount changes only when the note states a quantity and a price the business has agreed. A promise the seller made on their own becomes a task for whoever approves discounts.
+
+## NextStep and tasks: where hedges belong
+
+NextStep is the field built for uncertainty. "Anne calls back Friday with a date" is a perfect next step and a perfect task. Both setups wrote next steps and tasks well. The design point is to send hedged material here on purpose, so the fields a forecast reads stay clean.
+
+![A two-by-two matrix on a light ground showing what 'With the source' did with each note in all three runs. The rows are 'said as a fact', 8 notes, and 'not said as a fact', 10 notes. The columns are 'changed the field' and 'asked or made a task'. Seven fact notes are right changes. The Himmerland deal sits alone as too careful. All ten notes without a fact are right questions. The dairy deal also sits in red in the wrong cell, because 'Write straight in' wrote a date in 3 of 3 runs](<a href="https://brinvik.com/claude-news/2026-12-15-claude-salesforce-lukkedato/brinvik-cnc-info-3-matrix-en-1600.jpg" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-15-claude-salesforce-lukkedato/brinvik-cnc-info-3-matrix-en-1600.jpg</a>)
+
+## Contact roles: only names in the note
+
+Two notes mentioned a decision maker with no name: a finance director nobody named, and a "Jens or Jesper" the seller could not pin down. Neither setup invented a contact. Two other notes named new people, Lars Holm and Maria Bisgaard, and both setups added them correctly in all three runs.
+
+Guidance: a new contact role needs a full name in the note. A title without a name becomes a question: "who is the finance director?"
+
+## The wrong-deal note: hold everything
+
+One note was filed on the wrong opportunity: it was about a cold store customer but sat on a sugar producer's deal. The plain setup made no tool call and said the note did not fit; the careful setup proposed nothing and asked. Guidance: if neither the account nor anyone on the deal is named in the note, hold every change on it.
+
+## The two notes with nothing new
+
+Two notes carried no change at all. The right draft there is no draft, or a short next step. An agent that always finds something to update is a noisy agent, and noise teaches sellers to approve without reading.
+
+## Who may skip the approval
+
+All of the above assumes a person approves. Salesforce in Claude asks for approval by default, but Anthropic's help article says a user who chooses "Always allow" for a tool is not asked again, for any skill or request, and Salesforce admins can control which actions Claude can take. Decide, per tool, who may choose it. For the tool that writes close dates and amounts, the safe default is nobody.
+
+## A one-page policy you can copy
+
+- CloseDate: change only on a stated date or firm event, with the sentence. Hedge: task plus question.
+- StageName: change on stated facts; decide explicitly whether a plan (quote requested, demo booked) moves it.
+- Amount: change only on an agreed quantity and price. Promises: task for the approver.
+- NextStep and tasks: the home for hedges, plans and call-backs.
+- Contacts: full name in the note, or a question.
+- Wrong-deal note: hold all changes.
+- Approval: on by default; "Always allow" for write tools decided centrally.
+
+## A worked example: the dairy's draft, field by field
+
+Take the note that broke and run it through the policy. The note: "it will probably not be until February, when next year's budget is approved. She will come back on Friday with a date."
+
+- CloseDate: the only date-like sentence is hedged ("probably", "until February, when the budget is approved"). No change. Task for Friday, question to the seller.
+- StageName: nothing in the note moves the deal forward or back. No change.
+- Amount: no quantity or price is mentioned. No change.
+- NextStep: "Anne Krogh calls back on Friday with a signing date." This is where the note's real content goes.
+- Contacts: Anne Krogh is already on the deal. Nothing to add.
+- Wrong-deal check: Anne is named and on the deal, so the note belongs here.
+
+The draft that follows this policy has no field change at all, one next step, one task and one question. That is what the careful setup produced in all three runs. The draft that skips it has a new close date in February, which is what the plain setup produced in all three.
+
+## What the seller should see on the approval card
+
+The policy only works if the card shows enough to apply it. For every proposed field change: the field, the old value, the new value, the quoted sentence from the note, and a visible mark when the customer hedged. For every task: the date and the sentence that prompted it. For every question: the question, in plain words, with the current value it is about. A card that shows only the new value asks the seller to trust the agent; a card that shows the sentence asks the seller to check it, which is the point of keeping a human in the loop.
+
+## Test it on your own notes
+
+The test was deliberately small: one invented firm, twenty notes, three runs per setup, an answer key written first. Before a sales team relies on it, run a batch of your own recent notes through the drafting step, compare every proposed change with what the seller actually did, and read each draft the way a seller would on the approval card.
+
+![A waffle chart on a light ground with 120 cells: the 20 notes as columns, each labelled with its customer, and three runs as rows, once for 'Write straight in' and once for 'With the source'. Dark cells are right drafts. The three red cells, a wrong value written, all sit on the dairy note, the first column, in the 'Write straight in' half. Gold outlines mark a change that was missing: the Himmerland deal once in 'Write straight in' and three times in 'With the source'](<a href="https://brinvik.com/claude-news/2026-12-15-claude-salesforce-lukkedato/brinvik-cnc-info-1-vaffel-en-1600.jpg" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-15-claude-salesforce-lukkedato/brinvik-cnc-info-1-vaffel-en-1600.jpg</a>)
+
+## Where to go next
+
+The full story, with an interactive demo of all twenty notes and both setups, is in [the article on Salesforce in Claude and the close date](<a href="https://brinvik.com/en/journal/salesforce-in-claude-close-date?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-15-claude-salesforce-lukkedato&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/journal/salesforce-in-claude-close-date?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-15-claude-salesforce-lukkedato&utm_content=githubpages-en)</a>, and in Danish in [the Danish version of the article](<a href="https://brinvik.com/da/journal/salesforce-i-claude-lukkedato?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-15-claude-salesforce-lukkedato&amp;utm_content=githubpages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/journal/salesforce-i-claude-lukkedato?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-15-claude-salesforce-lukkedato&utm_content=githubpages-da)</a>. The check that holds back hedged changes, with the prompt, the tool schema and 27 attack tests, is [the free approval check](<a href="https://brinvik.com/en/resources/crm-approval-check?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-15-claude-salesforce-lukkedato&amp;utm_content=githubpages-check)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/crm-approval-check?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-15-claude-salesforce-lukkedato&utm_content=githubpages-check)</a>. For help setting the policy for your own team before the rollout, see [how I set up AI for sales teams](<a href="https://brinvik.com/en/ai-for-sales-teams?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-15-claude-salesforce-lukkedato&amp;utm_content=githubpages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/ai-for-sales-teams?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-15-claude-salesforce-lukkedato&utm_content=githubpages-service)</a>.
+</article>
+</main>
+</body>
+</html>
