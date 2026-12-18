@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI sales agent async tools: a field guide to slow lookups and the credit hold</title>
+<meta name="description" content="An AI sales agent usually depends on four or five systems, and one of them is almost always slow. This field guide walks through deciding which of an agent's tools should run asynchronously with Claude async tools, what the seller may see before the slow one answers, and which checks belong in code.">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-sales-agent-async-tools-a-field-guide-to-slow-lookups-and-the-credi.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI sales agent async tools: a field guide to slow lookups and the credit hold">
+<meta property="og:description" content="An AI sales agent usually depends on four or five systems, and one of them is almost always slow. This field guide walks through deciding which of an agent's tools should run asynchronously with Claude async tools, what the seller may see before the slow one answers, and which checks belong in code.">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-sales-agent-async-tools-a-field-guide-to-slow-lookups-and-the-credi.html">
+<meta property="article:published_time" content="2026-12-18T13:29:04.182Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>AI sales agent async tools: a field guide to slow lookups and the credit hold</h1>
+<time datetime="2026-12-18T13:29:04.182Z">December 18, 2026</time>
+<article>
+An AI sales agent usually depends on four or five systems, and one of them is almost always slow. This field guide walks through deciding which of an agent's tools should run asynchronously with Claude async tools, what the seller may see before the slow one answers, and which checks belong in code. It draws on a test Claude Code built on an invented wholesaler, where a 75-second credit check left the seller with an empty screen for 87 seconds on an ordinary loop, and a draft after 7 seconds with async tools.
+
+![Dark cover dated 10 December 2026, kicker Claude News: a quote on screen in 7 seconds, not 87. New in the Claude API: async tools](<a href="https://brinvik.com/claude-news/2026-12-10-claude-tilbud-kreditcheck/brinvik-qwc-cover-en-1920x1080.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-10-claude-tilbud-kreditcheck/brinvik-qwc-cover-en-1920x1080.png</a>)
+
+## AI sales agent tools: list them and time them
+
+Start with an inventory. Write down every lookup the agent makes on a typical task and time each against your real systems, at the hours your sellers work. For a quote agent the list tends to look like this:
+
+- **Price list.** Usually fast, often a database query or a file.
+- **Stock.** Fast if it is your own warehouse system; slow if it asks a supplier.
+- **Customer history in the CRM.** Fast, though some CRMs throttle API calls.
+- **Credit check.** Slow when it goes out to a bureau. In the test, a stand-in that takes 75 seconds.
+- **Freight or delivery date.** Sometimes slow, when it asks a carrier.
+
+Anthropic's documentation is clear that a tool which answers in seconds is simpler as an ordinary result, because a late result usually costs another request. So the goal of this step is a short list, often a single tool, of lookups that take a minute or more.
+
+## Ask what else the agent could do meanwhile
+
+Async tools only help when there is useful work to do while the slow call runs. In the quote test there was: the prices, the discount, the stock gap and the total were all knowable after about 2 seconds, and only the payment terms depended on the credit answer.
+
+Ask the same of your task. If everything the seller needs waits on the slow lookup, a running result buys nothing but extra tokens. If most of it does not, the seller can have a draft while the check runs. In the test that draft carried every line, the total and the split delivery after 6.3 to 8.2 seconds.
+
+## Decide what the draft may show
+
+A draft is not a quote, and the seller has to be able to tell the difference at a glance. Decide field by field:
+
+- **Show:** lines, prices, discounts, the total, the delivery plan.
+- **Mark as pending:** anything that depends on the slow answer, here the payment terms.
+- **Hide:** any figure that depends on the slow answer, here the amount on credit.
+
+The last point is not theoretical. In one of the three async drafts in the test, the amount on credit held the whole order of 53,092 kr while the terms were marked pending. The final quote corrected it to 31,600 kr in every run, but a seller who reads a pending number as an answer will promise it.
+
+![A quote on a light ground with three lines and the total of 53,092.00 kr. The payment terms field has a dashed frame. After 7 seconds it says awaiting credit check; after 82 seconds 31,600 kr on 30 days' credit and 21,492 kr paid up front](<a href="https://brinvik.com/claude-news/2026-12-10-claude-tilbud-kreditcheck/brinvik-qwc-info-3-linje-en-1600.jpg" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-10-claude-tilbud-kreditcheck/brinvik-qwc-info-3-linje-en-1600.jpg</a>)
+
+## Put the hold in code, not in the prompt
+
+The prompt can tell Claude to mark the terms as pending. It cannot guarantee it. Anthropic's guide to handling async tool output safely says a result can arrive long after its call, that text in another tool's output can look like that result, and that the API cannot prevent Claude from sometimes treating it as the real one. Its advice is that your own code is the main safeguard for risky steps.
+
+For a quote agent that means two checks in the function that shows a final quote:
+
+1. Refuse final terms until the credit answer is in the program's own record, written only by the credit check function and never by anything Claude sends.
+2. Refuse any amount on credit above what that record allows, and take the limit from the record, not from Claude's call.
+
+Return a failed tool result with a plain reason when either check refuses, so Claude can show a draft instead or wait.
+
+## Label third-party text
+
+A credit bureau's answer is text from outside your control. Say where it came from when you return it ("from the credit bureau, third-party data"), keep it inside the tool result, and escape anything that could read as markup. The same applies to supplier stock feeds and carrier responses. None of this is new with async tools, but a late result makes injected text easier to mistake for the answer Claude is waiting for.
+
+## Handle the wait, the timeout and the failure
+
+Declare the wait tool as the last entry in your tools list, with a maximum wait that fits your seller's patience. Hold the call until a running call finishes or the limit passes. When the loop stops with a call still running, end it with a failed result that says the outcome is unknown.
+
+Plan for the bureau that errors or never answers. The test never saw one in six runs, so that path has to be covered by your own tests, not by observation. The loop that goes with the article ships with tests that run without an API key for exactly this reason.
+
+## Write the note to the seller
+
+A draft needs a sentence the seller can say out loud. In the test, the note on one draft said that prices and stock were settled, that the discount applied to plasterboard only, that the credit check was still running, and that the seller should not promise 30 days' credit yet. That is the right shape: what is certain, what is not, and what not to promise.
+
+Ask for it in the prompt, in your sellers' own language, and keep it short enough to read aloud. Then read a dozen of them before go-live. A note that sounds confident about something still pending is a bug, even when every number is right.
+
+## Watch the numbers on their way through
+
+If the agent's output passes through a second model, for translation or a summary, check the numbers again at the end. In the test build, a smaller model that translated the seller-facing Danish for the demo's English page turned kroner into British pounds in one of the six runs. The runs were untouched and the article does not use that translation, but the slip is the useful part: a number that changes currency on the way through looks right to everyone except the person who knows the customer.
+
+## Budget the tokens
+
+Every extra request resends the conversation. In the test the async loop made 5 requests against 3 and used 52,421 input tokens against 25,381 over three runs, 2.07 times as many. Output tokens barely moved, 6,760 against 6,453.
+
+![Two groups of bars on a light ground. Ordinary loop: 3 requests and 25,381 input tokens. With async tools: 5 requests, lookup, draft, wait, quote and reply, and 52,421 input tokens. The bars grow because the conversation is sent again with each request](<a href="https://brinvik.com/claude-news/2026-12-10-claude-tilbud-kreditcheck/brinvik-qwc-info-2-pris-en-1600.jpg" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-10-claude-tilbud-kreditcheck/brinvik-qwc-info-2-pris-en-1600.jpg</a>)
+
+Put that next to what the seller gets. Here it was 80 seconds in which the seller had something to tell the buyer instead of an empty screen. For a credit check of a minute or two that is an easy trade. For a lookup of two seconds it is not.
+
+## Check the model and the SDK
+
+Async tools work on Opus 4.8 and newer models on the Claude API, including Claude Sonnet 5.5, which the test used. They are available on the Messages API and in Claude Managed Agents. The SDK's tool runner does not support them yet, so you write the loop yourself; Anthropic's tutorial takes about fifteen minutes.
+
+In Claude Managed Agents, where async tools are in public beta, you switch them on when you create a session, and Claude can answer your messages while a call runs. On Google-managed Vertex and on Microsoft Foundry they are available on the Messages API only. Check where your agent runs before you plan the loop, because the hold on the credit terms has to live wherever your own code runs.
+
+## Test it on your own quotes before it goes live
+
+The quote test was deliberately small: one invented customer, one task, three runs per loop, and a bureau that is a sleep. It shows the shape of what changes, not how your systems behave. Before a seller relies on it:
+
+- Run the loop against your real slow lookup with a handful of recent quotes.
+- Compare every final quote with what your sellers sent.
+- Try the failure path on purpose: a bureau that errors, one that times out.
+- Read every draft the way a seller would, and check that nothing pending looks final.
+
+![Two rows of seller screens on a light ground at 2, 7, 77 and 87 seconds. With the ordinary loop the screen is empty until 87 seconds. With async tools there is a draft with a dashed frame around the terms from 7 seconds and a final quote after 82](<a href="https://brinvik.com/claude-news/2026-12-10-claude-tilbud-kreditcheck/brinvik-qwc-info-1-skaerm-en-1600.jpg" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-10-claude-tilbud-kreditcheck/brinvik-qwc-info-1-skaerm-en-1600.jpg</a>)
+
+## Where to go next
+
+The full story, with a demo that replays all six runs second by second, is in [the article on async tools and the quote agent](<a href="https://brinvik.com/en/journal/claude-async-tools-ai-sales-agent-quote?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-quote-while-it-checks&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/journal/claude-async-tools-ai-sales-agent-quote?utm_source=github_pages&utm_medium=article&utm_campaign=lab-quote-while-it-checks&utm_content=githubpages-en)</a>, and in Danish in [the Danish version of the article](<a href="https://brinvik.com/da/journal/claude-async-tools-tilbud-kreditcheck?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-quote-while-it-checks&amp;utm_content=githubpages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/journal/claude-async-tools-tilbud-kreditcheck?utm_source=github_pages&utm_medium=article&utm_campaign=lab-quote-while-it-checks&utm_content=githubpages-da)</a>. The loop itself, with the hold on the credit terms and tests that need no key, is [the free async quote loop](<a href="https://brinvik.com/en/resources/async-quote-loop?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-quote-while-it-checks&amp;utm_content=githubpages-loop)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/async-quote-loop?utm_source=github_pages&utm_medium=article&utm_campaign=lab-quote-while-it-checks&utm_content=githubpages-loop)</a>. For a quote agent of your own, built around your slow lookups and tested on your quotes, see [how I build internal AI tools for sales teams](<a href="https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-quote-while-it-checks&amp;utm_content=githubpages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&utm_medium=article&utm_campaign=lab-quote-while-it-checks&utm_content=githubpages-service)</a>.
+</article>
+</main>
+</body>
+</html>
