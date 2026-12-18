@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI sales agent priority rules: a field guide for a shared CRM limit</title>
+<meta name="description" content="An AI sales agent that shares a CRM with other agents needs one thing its own instructions rarely contain: an order of priority that all of them have agreed on. This guide shows how to write that order down, sentence by sentence, and how to test it before it meets your real CRM. The worked example c">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-sales-agent-priority-rules-a-field-guide-for-a-shared-crm-limit.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI sales agent priority rules: a field guide for a shared CRM limit">
+<meta property="og:description" content="An AI sales agent that shares a CRM with other agents needs one thing its own instructions rarely contain: an order of priority that all of them have agreed on. This guide shows how to write that order down, sentence by sentence, and how to test it before it meets your real CRM. The worked example c">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-sales-agent-priority-rules-a-field-guide-for-a-shared-crm-limit.html">
+<meta property="article:published_time" content="2026-12-18T17:29:03.565Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>AI sales agent priority rules: a field guide for a shared CRM limit</h1>
+<time datetime="2026-12-18T17:29:03.565Z">December 18, 2026</time>
+<article>
+An AI sales agent that shares a CRM with other agents needs one thing its own instructions rarely contain: an order of priority that all of them have agreed on. This guide shows how to write that order down, sentence by sentence, and how to test it before it meets your real CRM. The worked example comes from a test Claude built at an invented Danish software firm with three agents on one limit.
+
+![A marble run on an ivory ground: three chutes meet in one bowl that feeds a single dark track, a long queue of black marbles waits behind a barrier, a card with four lines stands beside it, and a red marble rolls first toward a gold ring](<a href="https://brinvik.com/lab/shared-limit-sales-agents/cover-en-1600x720.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/shared-limit-sales-agents/cover-en-1600x720.png</a>)
+
+## When you need a priority rule
+
+You need one as soon as two automated things write to the same CRM with the same key. That includes agents, imports, forms, sync jobs and the script somebody's predecessor left running.
+
+The sign to look for is refused calls in the log, usually with the code 429. If nobody reads that log, look for the symptoms in sales: an amount that was changed but isn't, a note that turned up late, a field that is right on one deal and wrong on the next.
+
+You don't need one if a single agent has the limit to itself and never gets near it.
+
+## The worked example in brief
+
+The simulated CRM took 6 calls a minute and could save up 12. An enrichment agent had 40 leads a run, a call agent had about two notes a minute, and an urgent agent had six changes with deadlines. Claude Haiku 5.5 played all three, four runs per setup.
+
+With no rule, 19 of 24 urgent changes landed in time and 179 calls were refused. With a written rule, all 24 landed and nothing was refused, and 80 leads were enriched against 71. With a fixed quota per agent, all 24 landed as well, but only 48 leads were enriched.
+
+The rule, translated from Danish:
+
+> Changes with a deadline always go first. Call notes use at most 2 calls a minute. Enrichment and other bulk work may only use the calls left above a reserve of 4 in the shared bucket, and waits until the next minute when there is nothing above the reserve. A refused call is not tried again in the same minute.
+
+The rest of this guide takes it apart.
+
+## Sentence one: say what goes first
+
+"Changes with a deadline always go first."
+
+Name the kind of work, not the agent. Agents get renamed, split and merged. Work with a deadline stays work with a deadline. And choose a property the agent can see in its own task. In the example every urgent change carried its deadline in the text, so no agent had to judge what was important.
+
+Avoid words such as "important" or "high priority" on their own. Each agent will find its own work important. The test showed as much: without a rule, the call agent noted that it might block the urgent agent, and sent its notes anyway.
+
+## Sentence two: cap the steady work
+
+"Call notes use at most 2 calls a minute."
+
+Steady work is easy to overlook because it's small. It also piles up. After a few refused notes, the call agent had six waiting and wanted them all done in one minute, exactly when an urgent change needed two calls.
+
+Set the cap at what the work needs in an ordinary minute. If it can't keep up at that level, the limit is too small for the job, and you should know that rather than hide it.
+
+## Sentence three: give bulk work what's left over
+
+"Enrichment and other bulk work may only use the calls left above a reserve of 4 in the shared bucket, and waits until the next minute when there is nothing above the reserve."
+
+This is the sentence that does most of the work. It has three parts, and each matters:
+
+- **What counts as bulk.** "Enrichment and other bulk work" covers the job you add next month too.
+- **The reserve.** A number the agent can compare with what the CRM reports. Four was two calls for notes plus two for one urgent change.
+- **What to do at zero.** Wait. If you leave that out, the agent has to invent something, and "try anyway" is a natural guess.
+
+## Sentence four: forbid the immediate retry
+
+"A refused call is not tried again in the same minute."
+
+A refused call says the bucket is empty. Firing it again at once adds noise, and in a CRM that counts refused calls it makes things worse. Say when the next attempt may happen. Check that the client library under your agent isn't retrying on its own, because it will not have read your rule.
+
+![Screenshot of the demo after run 1 at an invented firm: three panels side by side, no rule, one written rule and fixed quotas. With no rule, two of six urgent changes are marked red, with the rule and the quotas all six are gold](<a href="https://brinvik.com/lab/shared-limit-sales-agents/demo-en.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/shared-limit-sales-agents/demo-en.png</a>)
+
+## How to choose the reserve
+
+Start from three numbers: the calls your steady work needs in an ordinary minute, the calls one urgent change costs, and how many urgent changes can arrive at once. Add the first to the second and you have a starting point. If urgent work comes in waves, multiply the second by the size of the wave.
+
+Then look at both ends. In a simulation with a fixed policy, a reserve of 2 instead of 4 brought back 88 refused calls. A reserve of 10 handled a burst of six urgent changes every time, but fewer than half as many leads were enriched. There is no right figure, only one that fits the afternoon you're worried about.
+
+## Put the rule in every AI sales agent, word for word
+
+The same text, in every set of instructions, including the agent that only does bulk work. That one is the most important, since it's the one that has to hold back.
+
+Resist the urge to rephrase it for each agent. A shared rule in three wordings becomes three rules. Keep it in one file, include it from there, and note the date when it changes.
+
+Then read the rest of each agent's instructions for lines that pull the other way. In the example the enrichment agent had been told that the sales director wanted all 40 leads that afternoon. With the rule in place it waited anyway, but a sentence like that is an invitation to trouble.
+
+## What to put next to the rule
+
+A rule in a prompt is an instruction, and an instruction can be ignored. For updates you can't afford to lose, add something that can't:
+
+- A hard limit in code for the bulk job.
+- A separate key or a separate allowance for urgent work, if your CRM offers one.
+- A message to a person when a deadline passes without the change going in.
+
+Fixed quotas belong here too. They are safe and wasteful: an agent with nothing to do can't lend its share to one that's behind. That may be a price you're glad to pay for one critical integration.
+
+## What a priority rule doesn't cover
+
+It sorts the calls. It doesn't make the information complete. In all three setups about half of the urgent changes were based on a deal that still lacked a call note when the agent read it. If an agent should wait for another agent's work, write that down as a rule of its own, with a limit on how long it may wait.
+
+It also says nothing about two agents that want to write different things in the same field. That's a question of ownership, and it needs its own answer: one field, one owner.
+
+## Test it on an afternoon you made up
+
+Take your worst hour from last month and rebuild it with invented names: how many leads, how many notes, which changes had a deadline. Play it without the rule first. If nothing goes wrong, your limit has room, and you can leave the rule for later. Then play it with the rule, and once more with the rule missing from one agent.
+
+Look at four numbers: urgent changes in time, calls refused, steady work done on time, and bulk work finished. If only the first one improves, look at what it cost the others.
+
+Read what the agents wrote as well. Ask for one short sentence of reason with every plan. When a figure looks odd, the reason usually explains it faster than the log does.
+
+## Keep it alive
+
+Give the rule an owner, usually whoever runs the CRM. Review it when you add an agent, change your plan with the CRM vendor or switch to another model. Check the refused calls once a week for the first month. If the count goes up, something has joined the key without getting the rule.
+
+## Limits of the example
+
+The firm is invented, the CRM is simulated, and one model played every agent. With the rule and with quotas the runs were identical, so they show the mechanism and not a spread. Only the Danish wording was tested with Claude. Treat the numbers as an illustration and measure your own.
+
+![The work split on this build between Claude and Kim, phase by phase, from the build's own work ledger](<a href="https://brinvik.com/lab/shared-limit-sales-agents/workdivision-split-en-1080x1350.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/shared-limit-sales-agents/workdivision-split-en-1080x1350.png</a>)
+
+## Where to go next
+
+The afternoon can be replayed in [the write-up on the three agents and the CRM limit](<a href="https://brinvik.com/en/resources/ai-sales-agents-shared-crm-limit?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-shared-limit-sales-agents&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/ai-sales-agents-shared-crm-limit?utm_source=github_pages&utm_medium=article&utm_campaign=lab-shared-limit-sales-agents&utm_content=githubpages-en)</a>, and there is [a Danish version](<a href="https://brinvik.com/da/ressourcer/ai-automatisering-tre-agenter-paa-et-crm?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-shared-limit-sales-agents&amp;utm_content=githubpages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/ressourcer/ai-automatisering-tre-agenter-paa-et-crm?utm_source=github_pages&utm_medium=article&utm_campaign=lab-shared-limit-sales-agents&utm_content=githubpages-da)</a>. The rule as text, a one-page checklist and the test with your own limit are in [the free CRM rule kit](<a href="https://brinvik.com/en/resources/crm-rule-for-ai-agents?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-shared-limit-sales-agents&amp;utm_content=githubpages-kit)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/crm-rule-for-ai-agents?utm_source=github_pages&utm_medium=article&utm_campaign=lab-shared-limit-sales-agents&utm_content=githubpages-kit)</a>. If you want help writing the order down and testing it, that's [part of the internal AI tools work I do](<a href="https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-shared-limit-sales-agents&amp;utm_content=githubpages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&utm_medium=article&utm_campaign=lab-shared-limit-sales-agents&utm_content=githubpages-service)</a>.
+</article>
+</main>
+</body>
+</html>
