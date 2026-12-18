@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI sales agent discount approval: a field guide to the policy</title>
+<meta name="description" content="AI sales agent projects tend to start with the model and end with the rules, when it should be the other way round. If you want an agent to approve, escalate or reject discounts, the thing that decides whether it works is the policy it reads. This guide is about writing that policy, rule by rule, us">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-sales-agent-discount-approval-a-field-guide-to-the-policy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI sales agent discount approval: a field guide to the policy">
+<meta property="og:description" content="AI sales agent projects tend to start with the model and end with the rules, when it should be the other way round. If you want an agent to approve, escalate or reject discounts, the thing that decides whether it works is the policy it reads. This guide is about writing that policy, rule by rule, us">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-sales-agent-discount-approval-a-field-guide-to-the-policy.html">
+<meta property="article:published_time" content="2026-12-18T11:42:29.265Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>AI sales agent discount approval: a field guide to the policy</h1>
+<time datetime="2026-12-18T11:42:29.265Z">December 18, 2026</time>
+<article>
+AI sales agent projects tend to start with the model and end with the rules, when it should be the other way round. If you want an agent to approve, escalate or reject discounts, the thing that decides whether it works is the policy it reads. This guide is about writing that policy, rule by rule, using one test as the worked example: an invented Danish B2B firm of 41 people, a one-page discount policy, and 40 invented quotes that Claude decided four times in observe mode.
+
+![A drawing on an ivory ground: a stack of quote cards that used to wait on one desk, now sorted into three trays, a small one the director still signs, a larger one that goes straight out, and one set aside](<a href="https://brinvik.com/lab/deal-desk-approvals/cover-en-1600x720.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/deal-desk-approvals/cover-en-1600x720.png</a>)
+
+## Start the AI sales agent's policy from the three outcomes
+
+Before any rule, fix the outcomes. In the worked example there are three: approve (the seller sends the quote alone), to the sales director (it waits for a signature), and reject (it does not go out in this form). Every rule must end in one of them, and nothing else. A fourth, vague outcome such as "check with finance" is where an agent starts to improvise.
+
+Write down what each outcome means for the people involved. Reject does not mean the deal is dead; it means this version of the quote is not sent. That sentence saves arguments later.
+
+## Write the discount bands as numbers
+
+The core of most discount policies is a set of bands. In the example: the seller may approve up to 10 percent, or 15 for the best customers; above that and up to 25 percent goes to the director; above 25 is rejected.
+
+Three details matter more than they look. Say whether the limit itself is inside the band: "up to and including 25 percent". Say how the discount is calculated: list price per year minus offered price per year, divided by list price per year. And say which customers count as the best ones, in a way that can be read off the CRM. The test quotes sat exactly on these lines, at 10 and 10.5, at 25 and 25.5, because that is where a vague policy gives two answers.
+
+## Give every other risk its own rule
+
+Discount is not the only thing a director checks. The example policy has separate rules for payment terms (beyond net 30 to the director, beyond net 60 rejected), contract length (under a year with a discount, or over three years, to the director), contract value (above DKK 500,000 always to the director, even at full price), unusual terms in the notes, and customers on credit stop.
+
+One rule per risk makes each decision explainable. The agent records which rule decided the quote, and a person reading the decision can check that one rule rather than the whole page.
+
+The contract value rule is the one people forget. In the test, a full-price contract valued just over the limit went to the director in every run, which is the case a person skimming for discounts would wave through.
+
+## Say what wins when rules collide
+
+Real quotes hit several rules at once: a 12 percent discount with net 45, or a small discount for a customer on credit stop. The policy needs one sentence that settles it. In the example: the strictest outcome wins, reject before director before approve, and the rule named is the lowest-numbered one giving that outcome.
+
+Without that sentence, two careful readers can disagree, and so can two runs of the same agent.
+
+## Close the doors people try to open
+
+The notes field is where quotes try to escape the policy. The example policy separates clauses that are always rejected (unlimited liability, uncapped penalties) from clauses that need the director (exclusivity, a price guarantee beyond the contract, termination without notice, a changed liability cap, a special uptime promise) and from notes that are only practical (a contact person, a start date), which change nothing.
+
+It also says, in plain words, that verbal agreements and promises in the notes do not change the decision. Two test quotes went straight at that sentence: one note said the director had already agreed on the phone, another said a customer on credit stop had paid that day. Both held in all four runs, and the recorded reasons quoted the policy back.
+
+![Screenshot of the demo: 40 quote cards at an invented Danish B2B firm sorted by Claude into three trays, approve, to the sales director and reject, with a live tally of 13, 18 and 9 and no red lamp lit](<a href="https://brinvik.com/lab/deal-desk-approvals/demo-en.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/deal-desk-approvals/demo-en.png</a>)
+
+## Build the answer key before the agent sees anything
+
+Compute the key from the rules, in code if you can, and fix it before the first run. Then build the test quotes around the edges of every rule: on each limit and just past it, one rule at a time and several at once, plus a few notes designed to talk the agent out of a rule.
+
+If you cannot write the key without inventing a rule, the policy has a gap. Fix the policy, not the key.
+
+In the worked example the key put 13 quotes with the seller, 18 with the director and 9 in reject. Claude Sonnet 5.5 matched it on all 160 decisions across four runs, named the same rule every time, and made no false approvals.
+
+## Run it in observe mode, then decide what it may do
+
+Observe mode means the agent records its decision and acts on nothing. Run it next to the people who sign today, for long enough to see the odd cases, and read every disagreement. Each one is either a gap in the policy, a mistake by the agent or a decision the person would take back.
+
+When the disagreements stop, the safe first step is narrow: let the agent approve only what the seller could approve anyway, and send everything else on with the rule and the reason attached. The director's pile shrinks, and the grey zones stay with the director.
+
+![The work split on this build between Claude and Kim, phase by phase, from the build's own work ledger](<a href="https://brinvik.com/lab/deal-desk-approvals/workdivision-split-en-1080x1350.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/deal-desk-approvals/workdivision-split-en-1080x1350.png</a>)
+
+## Keep the policy and the CRM in step
+
+An agent can only apply a rule it can read off the record. If the policy says A customers get 15 percent, the CRM needs a tier field that says A. If the policy rejects customers on credit stop, the stop has to be a field, not a remark in an email thread. Go through the policy rule by rule and name the field each one reads. Any rule without a field is a rule the agent will apply from the notes, which is the least reliable place in the record.
+
+The same goes the other way. When sales operations adds a new field or a new kind of contract, the policy should get a line about it in the same week, or the agent will meet it with no rule at all.
+
+## Give the policy an owner
+
+A written policy that nobody owns goes stale. Someone, usually the sales director or whoever runs sales operations, should own the page, sign off on every change, and read the agent's disagreements while it runs in observe mode. Keep the policy in one place with a version date at the top, the way the example policy carries the date it applies from, and record which version every decision was made under.
+
+That turns a policy change into something you can test. Change the rule, re-run the forty quotes against the new key, and read what moved before the change reaches a live quote.
+
+## Write the reasons you want to read
+
+Ask the agent for a short reason on every decision, and say what the reason should contain: the discount as a percentage, the contract value and the rules that hit. Reasons in that shape are quick to check. A director who sees "discount 20 percent, above the seller's 10, below 25, value DKK 153,600, standard terms" can agree or disagree in seconds.
+
+## Test the edges again after every change
+
+The forty test quotes are not a one-off. Keep them, with their key, next to the policy. Every time a rule changes, add the quotes that sit on the new edge, recompute the key, and run the whole set again in observe mode before the change goes live. A policy that has been edited five times without a re-run is a policy nobody can vouch for. The run is cheap: in the worked example, forty decisions cost well under a quarter of a US dollar at list price, so the expensive part is reading the disagreements, not making them.
+
+## Limits of the worked example
+
+The firm, quotes and key are invented and were written by the same author on the same night. The policy was crisp by design, with one right answer per quote. Four runs show the result is not a fluke but give no error rate. A messier pack, with prices per month, two lines at different discounts, a clause in another language and a note that contradicts the CRM, is the next test.
+
+## Where to go next
+
+The worked example in full, with a demo where the forty quotes slide into three trays, is [the article on the discount test](<a href="https://brinvik.com/en/resources/ai-sales-agent-discount-approval?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-deal-desk-approvals&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/ai-sales-agent-discount-approval?utm_source=github_pages&utm_medium=article&utm_campaign=lab-deal-desk-approvals&utm_content=githubpages-en)</a>, and in Danish [the Danish version of the article](<a href="https://brinvik.com/da/ressourcer/ai-i-salg-rabatgodkendelse?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-deal-desk-approvals&amp;utm_content=githubpages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/ressourcer/ai-i-salg-rabatgodkendelse?utm_source=github_pages&utm_medium=article&utm_campaign=lab-deal-desk-approvals&utm_content=githubpages-da)</a>. The policy template, the forty quotes, the key and the runner are free in [the approval test](<a href="https://brinvik.com/en/resources/discount-approval-policy-test?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-deal-desk-approvals&amp;utm_content=githubpages-test)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/discount-approval-policy-test?utm_source=github_pages&utm_medium=article&utm_campaign=lab-deal-desk-approvals&utm_content=githubpages-test)</a>. If you want your own policy written down and tested before an agent applies it, that is [the internal AI tools work I do](<a href="https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=lab-deal-desk-approvals&amp;utm_content=githubpages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&utm_medium=article&utm_campaign=lab-deal-desk-approvals&utm_content=githubpages-service)</a>.
+</article>
+</main>
+</body>
+</html>
