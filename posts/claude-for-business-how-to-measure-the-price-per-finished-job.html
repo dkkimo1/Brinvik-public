@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude for business: how to measure the price per finished job</title>
+<meta name="description" content="Claude for business is priced per token, and nobody buys tokens. You buy a finished quotation, a sorted inbox or a page that works. This guide shows how to turn a price per token into a price per finished job, using the test I had Claude Code build when Claude Opus 5.6 and Claude Sonnet 5.6 came out">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/claude-for-business-how-to-measure-the-price-per-finished-job.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude for business: how to measure the price per finished job">
+<meta property="og:description" content="Claude for business is priced per token, and nobody buys tokens. You buy a finished quotation, a sorted inbox or a page that works. This guide shows how to turn a price per token into a price per finished job, using the test I had Claude Code build when Claude Opus 5.6 and Claude Sonnet 5.6 came out">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/claude-for-business-how-to-measure-the-price-per-finished-job.html">
+<meta property="article:published_time" content="2026-12-22T07:56:51.193Z">
+<meta property="og:image" content="https://dkkimo1.github.io/Brinvik-public/posts/images/claude-for-business-how-to-measure-the-price-per-finished-job-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>Claude for business: how to measure the price per finished job</h1>
+<time datetime="2026-12-22T07:56:51.193Z">December 22, 2026</time>
+<figure class="cover"><img src="images/claude-for-business-how-to-measure-the-price-per-finished-job-1.jpg" alt="Claude for business: how to measure the price per finished job"></figure>
+<article>
+Claude for business is priced per token, and nobody buys tokens. You buy a finished quotation, a sorted inbox or a page that works. This guide shows how to turn a price per token into a price per finished job, using the test I had Claude Code build when Claude Opus 5.6 and Claude Sonnet 5.6 came out as the worked example. You can follow it with a spreadsheet.
+
+![Dark cover, 22 December 2026: Claude Opus 5.6. Same token price. About half the bill. Beside it a red 3D cargo bike.](<a href="https://brinvik.com/claude-news/2026-12-22-claude-opus-5-6-sonnet-5-6/brinvik-o56-cover-en-1920x1080.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-22-claude-opus-5-6-sonnet-5-6/brinvik-o56-cover-en-1920x1080.png</a>)
+
+## Why does the price per token mislead?
+
+Because two models with the same price can use very different amounts of tokens on the same job. You pay for what the model reads, thinks and writes, and the thinking is often the largest part.
+
+In the example, Opus 5.5 and Opus 5.6 both cost 4 dollars per million tokens in and 20 out. On the same job, the older one used 92,000 output tokens on average and the newer one 48,000. The price list says they cost the same. The bill says one of them costs about half.
+
+It can go the other way too. Anthropic says Sonnet 5.6 costs around ten percent more than Sonnet 5.5 on average in Claude Code, because it works more thoroughly. In one of their coding tests it cost 0.59 dollars per task against 0.37, at medium effort. It also solved 47 percent of the tasks against 15, so each solved task was far cheaper.
+
+## The formula
+
+Price per finished job = everything you paid, divided by the results you could use.
+
+"Everything you paid" includes the attempts that failed. That's the part people leave out, and it's where a cheap model can turn expensive.
+
+![Bar chart of the price per working cargo bike: Opus 5.5 1.85 dollars, Opus 5.6 0.97, Sonnet 5.5 1.73 and Sonnet 5.6 0.34.](<a href="https://brinvik.com/claude-news/2026-12-22-claude-opus-5-6-sonnet-5-6/brinvik-o56-info-1-en-pris.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-22-claude-opus-5-6-sonnet-5-6/brinvik-o56-info-1-en-pris.png</a>)
+
+Here's Sonnet 5.5 from the example. Three attempts cost 3.45 dollars together. Two of the pages worked and one didn't. Divide 3.45 by three and you get 1.15 dollars per attempt. Divide by the two you could use and you get 1.73 dollars per working page. The second number is what it really cost.
+
+## Step 1: pick a job with a clear finish line
+
+Choose something you do often, and where two people would agree on whether it's done. "Write a good email" is hard to score. "Answer this customer, include the delivery date and the return rule, and stay under 120 words" is easy.
+
+The example used a product page for a cargo bike, with a colour, a box, a motor, a rain cover and a price that had to follow. It's a silly job for most companies, and a useful one for a test, because a bike without wheels is obvious to anybody.
+
+## Step 2: write the checks before you run anything
+
+Decide what counts as finished, and write it down before you see a single result. Once you've seen the answers, you'll start forgiving the one you like.
+
+The example had nine checks. The page opens without errors. It uses WebGL, the browser's 3D. The bike stands still until somebody touches it. It can be turned. The picture moves when it rides. Every option shows. The price is right in 32 combinations. There's a Danish version. It fits a phone.
+
+Your list can be shorter. Three to five checks are enough for most office work:
+
+- Are all the facts right, compared with the source?
+- Is anything missing that the customer asked for?
+- Could you send it without changing more than a word or two?
+- Did the agent do the right thing in your systems, and not only say it did?
+
+## Step 3: give every model the same conditions
+
+Same prompt, word for word. Same documents. Same number of attempts, and at least three, because one attempt mostly measures luck.
+
+Then look for limits that hit one model harder than another. In the example, every model first had room for 64,000 tokens. The two older models ran into that ceiling in all six attempts and never finished. That looked like a crushing win for the new ones, and it was really a badly chosen limit. The old models were run again with twice the room.
+
+Check the settings as well. Sonnet 5.5 thinks at high effort by default, and Opus 5.5 and both 5.6 models at medium. The example kept the defaults, because that's what most people use, and says so next to the result.
+
+## Step 4: write down cost, time and outcome
+
+One row per attempt. These are the columns:
+
+| Column | What goes in it |
+|---|---|
+| Model | The exact name, for example `claude-sonnet-5-6` |
+| Attempt | 1, 2, 3 |
+| Cost | From the usage the API returns, or from your bill |
+| Time | From sending to a finished answer |
+| Finished? | Yes or no, from your checks |
+| Why not | One line, only when it failed |
+
+And this is what the example looks like, summed up per model:
+
+| Model | Finished | Average time | Total cost | Price per finished page |
+|---|---|---|---|---|
+| Opus 5.5 | 3 of 3 | 14:50 | 5.54 dollars | 1.85 |
+| Opus 5.6 | 3 of 3 | 7:19 | 2.92 dollars | 0.97 |
+| Sonnet 5.5 | 2 of 3 | 14:54 | 3.45 dollars | 1.73 |
+| Sonnet 5.6 | 3 of 3 | 3:39 | 1.03 dollars | 0.34 |
+
+If you use the Claude app, there's no cost per answer to read. Use time and the share of usable answers instead, and note how quickly you reach your usage limit.
+
+## Step 5: look at the failures yourself
+
+Look at the failed page in the example. The menus worked. The price was right in all 32 combinations. There was no bike, because one part of the code couldn't reach another. A check that only looked at prices would have passed it.
+
+So open the failures, and open one or two of the successes. You'll find something your checks missed, and you can add it before the next round.
+
+![Four red cargo bikes, one from each model. Opus 5.6 and Sonnet 5.6 on top, Opus 5.5 and Sonnet 5.5 below.](<a href="https://brinvik.com/claude-news/2026-12-22-claude-opus-5-6-sonnet-5-6/brinvik-o56-cykler-en.jpg" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-22-claude-opus-5-6-sonnet-5-6/brinvik-o56-cykler-en.jpg</a>)
+
+## Step 6: add the cost of your own time
+
+A model that's a few cents cheaper and needs five minutes of fixing isn't cheaper. If a person has to correct the answer, count those minutes at what an hour costs you, and add them to the bill. For most office work this is the largest number in the sheet, and it often settles the choice between two models by itself.
+
+## Which Claude for business model should you test first?
+
+Test Sonnet 5.6 first. It's cheap and really good, and if you've had Opus 5.5 on nearly everything, you may never have measured the smaller model on your own jobs. If it passes your checks, you're done. If it fails on the long jobs, run those on Opus 5.6 and compare the two prices per finished job.
+
+## How much does a test like this cost?
+
+The example cost 18.71 dollars in total, for 18 long attempts with a lot of code in them. A test on emails or quotations costs far less. Ten customer emails on two models, three times each, is usually small change, and the reading takes longer than the running.
+
+## A worked example for an office
+
+Say you want to know which model should answer delivery questions. Pick ten real emails and remove the names. Write four checks: the delivery date matches the order, the tone is polite, the answer covers every question in the email, and it's under 120 words.
+
+Run all ten on Sonnet 5.6 and on Opus 5.6, three times each. That's sixty answers. Score them without looking at which model wrote them, because it's hard to be fair once you know. Then put the two totals into the formula.
+
+You might find that both models pass nearly everything, and then the cheaper one wins. You might also find that one of the ten emails fails every time on both. Start with that email, because it usually points at something missing in your own instructions. Fix the instruction, run it again, and only then compare prices.
+
+## How to read a small test
+
+Three attempts per model tell you what happened, not what always happens. A big difference that shows up in every attempt is a good reason to switch. A small difference isn't a reason for anything yet, so run it again with other examples.
+
+Repeat the test when a new model comes out, or when your model gets a closing date. Keep the prompt, the checks and the sheet in one folder. The second time takes a fraction of the first, because the checks are already written.
+
+## Where to see the example
+
+The article has the full prompt, a film, a blind vote and eleven bikes you can ride: [Claude Opus 5.6 and the price of a finished job](<a href="https://brinvik.com/en/journal/claude-opus-5-6-sonnet-5-6-cost-per-job?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-opus-5-6-sonnet-5-6&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/journal/claude-opus-5-6-sonnet-5-6-cost-per-job?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-22-claude-opus-5-6-sonnet-5-6&utm_content=githubpages-en)</a>. It's also there [in Danish](<a href="https://brinvik.com/da/journal/claude-opus-5-6-sonnet-5-6-pris-pr-opgave?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-opus-5-6-sonnet-5-6&amp;utm_content=githubpages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/journal/claude-opus-5-6-sonnet-5-6-pris-pr-opgave?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-22-claude-opus-5-6-sonnet-5-6&utm_content=githubpages-da)</a>. If you want this done for an agent on your own site, that's part of what I offer with [a website AI agent](<a href="https://brinvik.com/en/services/website-ai-agent?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-opus-5-6-sonnet-5-6&amp;utm_content=githubpages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/website-ai-agent?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-22-claude-opus-5-6-sonnet-5-6&utm_content=githubpages-service)</a>.<hr><ul><li><a href="https://njump.me/nevent1qgswedmqdh5xep96ntzr8wr6plcmx2jl920v2mx3rmy6g5tz5mtxmwqpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhgqg5waehxw309aex2mrp0yhxgctdw4eju6t0qy8hwumn8ghj7mn0wd68ytnddaksqgp9rdks54fy03688lu4qjw4ek7hdswpwtcs0msavts9z4lmahjw5g0j8fnd" target="_blank" rel="noopener noreferrer">https://njump.me/nevent1qgswedmqdh5xep96ntzr8wr6plcmx2jl920v2mx3rmy6g5tz5mtxmwqpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhgqg5waehxw309aex2mrp0yhxgctdw4eju6t0qy8hwumn8ghj7mn0wd68ytnddaksqgp9rdks54fy03688lu4qjw4ek7hdswpwtcs0msavts9z4lmahjw5g0j8fnd</a></li><li><a href="https://docs.google.com/document/d/12DoOdUlz04WsLVlwffqmnbQTgo-JZQzHceVN9YVGwlY/view" target="_blank" rel="noopener noreferrer">https://docs.google.com/document/d/12DoOdUlz04WsLVlwffqmnbQTgo-JZQzHceVN9YVGwlY/view</a></li><li><a href="https://docs.google.com/presentation/d/10F4kuVnfnfQPnLqfmEOTAmog0HIAFh7RHIbJnHbOWEg/view" target="_blank" rel="noopener noreferrer">https://docs.google.com/presentation/d/10F4kuVnfnfQPnLqfmEOTAmog0HIAFh7RHIbJnHbOWEg/view</a></li></ul>
+<p><img src="images/claude-for-business-how-to-measure-the-price-per-finished-job-2.jpg" alt=""></p>
+<p><img src="images/claude-for-business-how-to-measure-the-price-per-finished-job-3.jpg" alt=""></p>
+</article>
+</main>
+</body>
+</html>
