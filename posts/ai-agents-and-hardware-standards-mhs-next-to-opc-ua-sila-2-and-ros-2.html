@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents and hardware standards: MHS next to OPC UA, SiLA 2 and ROS 2</title>
+<meta name="description" content="AI agents and industrial hardware have had standards between them for years, and Anthropic's Model Hardware Standard (MHS) does not say how it relates to any of them. This page reads MHS the way an engineer would: what the architecture is, what a pilot actually ran, what a standard needs before you ">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-agents-and-hardware-standards-mhs-next-to-opc-ua-sila-2-and-ros-2.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI agents and hardware standards: MHS next to OPC UA, SiLA 2 and ROS 2">
+<meta property="og:description" content="AI agents and industrial hardware have had standards between them for years, and Anthropic's Model Hardware Standard (MHS) does not say how it relates to any of them. This page reads MHS the way an engineer would: what the architecture is, what a pilot actually ran, what a standard needs before you ">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-agents-and-hardware-standards-mhs-next-to-opc-ua-sila-2-and-ros-2.html">
+<meta property="article:published_time" content="2026-12-28T15:50:03.181Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>AI agents and hardware standards: MHS next to OPC UA, SiLA 2 and ROS 2</h1>
+<time datetime="2026-12-28T15:50:03.181Z">December 28, 2026</time>
+<article>
+<figure></figure>
+
+<p>AI agents and industrial hardware have had standards between them for years, and Anthropic's Model Hardware Standard (MHS) does not say how it relates to any of them. This page reads MHS the way an engineer would: what the architecture is, what a pilot actually ran, what a standard needs before you can build on it, and where OPC UA, SiLA 2 and ROS 2 fit. Everything here comes from Anthropic's research preview announcement of 27 August 2026 and the partners' own accounts.</p>
+
+<p>The full analysis for business readers is on brinvik.com: <a href="https://brinvik.com/en/journal/anthropic-mhs-model-hardware-standard-explained?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-anthropic-mhs-model-hardware-standard-explained&amp;utm_content=githubpages-en">Anthropic MHS: integration took weeks, now it takes hours, then the hard part started</a>.</p>
+
+<h2>What is the architecture of MHS for AI agents?</h2>
+
+<p>MHS is a driver layer. It sits between an agent and a device and has four parts that matter.</p>
+
+<p><strong>A two-verb command model.</strong> Every device is reduced to reads and writes. Read the temperature. Set the temperature. Anything with a programmable interface can be mapped onto that, however idiosyncratic its native interface is.</p>
+
+<p><strong>Network discovery in a fixed format.</strong> Devices announce themselves so agents and devices can find each other without a bespoke translator per pair.</p>
+
+<p><strong>Plain-language descriptors.</strong> The driver has fields for the machine's characteristics: physical properties such as the weight of an arm, what it can measure, what can be adjusted, which safety limits are enforced. You fill them in, or an agent interviews you about the setup. The driver then generates a reference file with what an agent needs to operate the device.</p>
+
+<p><strong>Device-side safety limits.</strong> Limits are enforced on the hardware, independent of the model. The model's judgement can be wrong and the limit still holds.</p>
+
+<p>On top of that sit three control paths: MCP, a command-line interface, and code files. The code-file path is the one to design around. When a task runs long, or needs reactions faster than the agent can reason, the agent writes a sequence of driver calls into a file and the devices execute it without the model in the loop for each step.</p>
+
+<h2>What did a real integration look like?</h2>
+
+<p>Carnegie Mellon's pilot is the most useful as an engineering reference because its hardware was deliberately awkward. It combined a liquid handler, a plate reader, a robotic arm and monitoring cameras across three computers with incompatible interfaces.</p>
+
+<ul>
+<li>One device is driven by dropping job files into a watched directory.</li>
+<li>One is driven through an old Windows COM script.</li>
+<li>One has no programmable interface at all, only a screen, so MHS operates its GUI as a person would.</li>
+</ul>
+
+<p>From raw hardware to a finished dose-response curve, including one autonomous rerun, took eight hours. A vendor-delivered integration typically takes several weeks. GUI operation extends "anything with a programmable interface" to devices that have none.</p>
+
+<p>Two other data points on integration speed: a PhD student at the University of Washington connected six instruments in under a week including writing the drivers, and at HHMI Janelia a new camera was added to a microscopy rig, with its output fed back to the laser-steering mirrors, in a few minutes. The rig had previously needed seven programs started in a fixed order, across MATLAB, Python and C#.</p>
+
+<h2>What agent pattern did QuEra use?</h2>
+
+<p>QuEra's laser-lock recovery is a clean example of a multi-role loop. A team of four had a script that recovered the lock about 58 percent of the time at roughly 150 seconds per attempt. Claude ran overnight against the live laser with four roles:</p>
+
+<ol>
+<li>A proposer that formed a hypothesis.</li>
+<li>An editor that wrote the change into the script.</li>
+<li>A runner that executed it on the hardware and logged every step.</li>
+<li>A reviewer that read the log and chose the next attempt.</li>
+</ol>
+
+<p>By morning recovery took about six seconds and succeeded 96 percent of the time. A later blind test over 700 trials found the correct lock 695 times, 99.3 percent. A person at the bench takes five to ten minutes.</p>
+
+<p>The design point: the log is the shared state between roles, and the runner is the only role that touches hardware. That separation is what makes the loop auditable afterwards.</p>
+
+<h2>Where does the model fail on physical systems?</h2>
+
+<p>On physics. The reports agree on this more than on anything else.</p>
+
+<figure></figure>
+
+<p>Genentech: Claude used one flow rate for water and for a viscous protein solution, producing bubbles that skew volume, defeat the liquid sensors and distort the optical reading. On the error code it retried in the same well with new parameters, which made more bubbles. After a human explained the physical cause, it moved to a clean well, cut mixing cycles, and kept the lesson for the rest of the run. The team encoded it into reusable skills.</p>
+
+<p>Tetsuwan Scientific: the agent struggled to reason about evaporation, and about a third of the variance attributed to pipetting turned out to be edge evaporation.</p>
+
+<p>QuEra: the agent's model of the rig was programmatic, not physical, so it could not troubleshoot hardware faults, and it often paused for approval on anything mildly risky, leaving experiments idle overnight.</p>
+
+<p>For a system designer that translates into two requirements. Error handling has to distinguish transient faults, where a retry is right, from physical ones, where a retry repeats the cause. And the approval policy needs a middle tier, actions allowed inside written limits, or the agent will either act too freely or wait too much.</p>
+
+<h2>What does a standard need before you build on it?</h2>
+
+<p>Five things, and MHS currently has none of them published.</p>
+
+<figure></figure>
+
+<ul>
+<li>A public specification, schema included.</li>
+<li>A licence.</li>
+<li>A version number.</li>
+<li>A governance model that says who can change it.</li>
+<li>Conformance tests, and ideally a reference implementation you can read.</li>
+</ul>
+
+<p>Anthropic says it will open source MHS after the preview, once safety evaluations have been built with partners. Model independence is also stated rather than shown: Anthropic says any agent harness can reach MHS through standard protocols, but every detailed pilot ran on Claude.</p>
+
+<h2>How does MHS compare with OPC UA, SiLA 2 and ROS 2?</h2>
+
+<p>Anthropic does not describe the relationship, so this is the comparison as far as the public material allows.</p>
+
+<p><strong>OPC UA</strong> is the industrial interoperability standard, <strong>SiLA 2</strong> the laboratory one, <strong>ROS 2</strong> the robotics middleware. All three were built for deterministic machine-to-machine communication, with schemas defined ahead of time and years of conformance work behind them.</p>
+
+<p>What MHS adds is the plain-language layer: a description of physical properties and hazard limits written for a model to read. None of the three was designed for that. What MHS lacks is everything in the previous section.</p>
+
+<p>The two are converging. In April 2026 the OPC Foundation announced it is preparing more than 430 of its companion specifications for RAG and MCP. If you already run OPC UA, the agent-readable layer may reach you through that route before MHS is public.</p>
+
+<h2>Which vendors are building support?</h2>
+
+<p>Amazon Web Services through Strands Robots, Automata in LINQ, Danaher, Doosan Robotics, MBF Bioscience in ScanImage, QIAGEN on QIAsymphony Connect, Tecan on Fluent, and Universal Robots in Odense, which has had early access. Hugging Face is adding MHS to LeRobot and Raspberry Pi is working across several products after testing its camera driver.</p>
+
+<figure></figure>
+
+<h2>Design notes for a first integration</h2>
+
+<p>The pilots suggest a few choices to make before connecting anything, independent of MHS itself.</p>
+
+<p><strong>Classify errors before the agent sees them.</strong> For each device, list the error codes that mean "retry" and the ones that mean "stop and change something". Genentech's agent had a correct error code and no way of telling which kind it was.</p>
+
+<p><strong>Make the approval policy three-tiered.</strong> Always allowed (reads, logging, proposals), allowed inside written ranges (parameter changes), and ask first (anything that can destroy a sample, a part or the device). A two-tier policy produces either Genentech's over-eager retries or QuEra's idle nights.</p>
+
+<p><strong>Persist corrections.</strong> When a person corrects the agent, write the correction into the device descriptor or the agent's standing skills, as Genentech did. Genentech's next run then started from sensible parameters instead of the old ones.</p>
+
+<p><strong>Keep the runner separate.</strong> If you build a loop like QuEra's, let exactly one role touch hardware and make the log the only channel between roles.</p>
+
+<h2>What can you do before you get access?</h2>
+
+<p>Prepare the descriptors. For each device you might connect, write down in plain language the physical properties, measurable values, adjustable parameters with their ranges, and hard limits, plus the failure modes your technicians know about. Note where each limit is enforced today. That inventory is the input any agent-readable layer will need, whichever standard wins.</p>
+
+<p>Then attach a name to each process: the person who can explain a failure. The pilots show that this is where the remaining cost sits. For how this fits into agent work more generally, see <a href="https://brinvik.com/en/ai-agents?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-anthropic-mhs-model-hardware-standard-explained&amp;utm_content=githubpages-en-agents">AI agents at Brinvik</a>.</p>
+
+<h2>Further reading</h2>
+
+<p>The business-side analysis is <a href="https://brinvik.com/en/journal/anthropic-mhs-model-hardware-standard-explained?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-anthropic-mhs-model-hardware-standard-explained&amp;utm_content=githubpages-en">Anthropic MHS: integration took weeks, now it takes hours</a>, and the Danish edition is <a href="https://brinvik.com/da/journal/anthropic-mhs-model-hardware-standard?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-anthropic-mhs-model-hardware-standard-explained&amp;utm_content=githubpages-da">Anthropic MHS: integrationen tog uger, nu tager den timer</a>. Primary sources: Anthropic's Previewing the Model Hardware Standard, QuEra's Holding the light, and Tetsuwan Scientific's post on MHS and ResearchOS.</p>
+
+<p>For help drawing the line on what agents may do in your own processes, see <a href="https://brinvik.com/en/services/ai-consultant-retainer?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-anthropic-mhs-model-hardware-standard-explained&amp;utm_content=githubpages-en-service">external AI lead on retainer</a>.</p>
+</article>
+</main>
+</body>
+</html>
