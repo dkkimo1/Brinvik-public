@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI RFP response: how to find out if a token limit is cutting your documents</title>
-<meta name="description" content="![Five paper strips, one for each way of finishing a long answer](https://brinvik.com/claude-news/2026-12-22-claude-tilbud-afbrudt/brinvik-tra-cover-en-1920x1080.png) An AI RFP response can look finished and be half done. A language model writes until it reaches the token limit you set, and then it ">
+<meta name="description" content="An AI RFP response can look finished and be half done. A language model writes until it reaches the token limit you set, and then it stops, even mid-word. If the last section it wrote ends neatly, nobody notices the rest is missing until a buyer does. This guide is a method for finding out...">
 <link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-rfp-response-how-to-find-out-if-a-token-limit-is-cutting-your-docum.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI RFP response: how to find out if a token limit is cutting your documents">
-<meta property="og:description" content="![Five paper strips, one for each way of finishing a long answer](https://brinvik.com/claude-news/2026-12-22-claude-tilbud-afbrudt/brinvik-tra-cover-en-1920x1080.png) An AI RFP response can look finished and be half done. A language model writes until it reaches the token limit you set, and then it ">
+<meta property="og:description" content="An AI RFP response can look finished and be half done. A language model writes until it reaches the token limit you set, and then it stops, even mid-word. If the last section it wrote ends neatly, nobody notices the rest is missing until a buyer does. This guide is a method for finding out...">
 <meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-rfp-response-how-to-find-out-if-a-token-limit-is-cutting-your-docum.html">
 <meta property="article:published_time" content="2026-12-29T11:40:03.136Z">
 <style>
@@ -19,7 +19,9 @@ time{color:#656d76;font-size:.9em}
 article{margin-top:28px}
 img{max-width:100%;height:auto;border-radius:8px}
 .cover{margin:24px 0 0}.cover img{display:block;width:100%}
-a{color:#0969da}
+a{color:#0969da;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left}
+blockquote{margin:0;padding:0 1em;border-left:4px solid #d0d7de}pre{background:#f6f8fa;padding:14px;overflow-x:auto;border-radius:8px}
 </style>
 </head>
 <body>
@@ -27,129 +29,168 @@ a{color:#0969da}
 <h1>AI RFP response: how to find out if a token limit is cutting your documents</h1>
 <time datetime="2026-12-29T11:40:03.136Z">December 29, 2026</time>
 <article>
-![Five paper strips, one for each way of finishing a long answer](<a href="https://brinvik.com/claude-news/2026-12-22-claude-tilbud-afbrudt/brinvik-tra-cover-en-1920x1080.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-22-claude-tilbud-afbrudt/brinvik-tra-cover-en-1920x1080.png</a>)
-
-An AI RFP response can look finished and be half done. A language model writes until it reaches the token limit you set, and then it stops, even mid-word. If the last section it wrote ends neatly, nobody notices the rest is missing until a buyer does. This guide is a method for finding out whether that happens with your own documents, with a worked example from a test I had Claude Code run on 22 December 2026.
-
-## Why it happens
-
-Every call to Claude has a cap on output tokens, called `max_tokens`. Tokens are the small pieces of text the model writes. Two things eat that budget: the answer, and the model's thinking before the answer. On Claude Haiku 5.5, [thinking is on by default](<a href="https://platform.claude.com/docs/en/build-with-claude/thinking" target="_blank" rel="noopener noreferrer">https://platform.claude.com/docs/en/build-with-claude/thinking</a>) and counts toward the cap.
-
-So a document that's long enough, or a model that thinks hard enough, will hit the limit before the end. The fix isn't always "raise the limit", but you can't choose until you've measured.
-
-## Step 1: write the answer key first
-
-Take a real document type you produce often: a tender answer, a proposal, a long report. List what a complete one must contain, as separate items. For a tender that's the requirements. For each item, write one fact the section must state, and a simple pattern that finds it.
-
-In the example, an invented municipal tender had 24 requirements, and each had one fact from an invented supplier's fact sheet:
-
-| Requirement | Fact the answer must state |
-|---|---|
-| K2 Delivery time | delivery within 48 hours |
-| K3 Environmental certification | ISO 14001 |
-| K5 Warehouses | two, in Vejle and Aalborg |
-| K14 Price adjustment | once a year, by the net price index |
-| K24 Financial capacity | revenue of 84 million kroner in 2025 |
-
-Write this before you run anything, and don't change it afterwards. Otherwise you'll end up grading the answers you got.
-
-## Step 2: decide what you'll compare
-
-Pick a few ways of producing the whole document and run each of them on the same prompt. The example compared five:
-
-1. One request with a small limit (4,000 tokens).
-2. The same, plus a new message after every stop: "continue exactly where you stopped".
-3. The same small limit with Resumable Messages switched on, sending the token back after each stop.
-4. One request at 4,000 tokens with thinking turned off.
-5. One request with room for the whole document (16,000 tokens).
-
-Run each at least three times. One run tells you almost nothing; three tell you whether a result repeats.
-
-## Step 3: record the stop reason for every request
-
-This is the step people skip, and it's the one that explains everything else. For every request, store the `stop_reason`, the input and output token counts, and the thinking tokens if the response reports them. With Resumable Messages, also store `stop_details.resumption.type`.
-
-In the example, this is what turned a confusing first round into a clear second one. With 2,000 tokens per request, two of three single requests had no answer at all: the whole budget had gone on thinking. Without the token counts, that looks like a model failing the task.
-
-## Step 4: score every answer the same way
-
-Use a script, not your eyes. For each answer: does every requirement have its own heading, once? Does each section contain its fact? Does the answer end mid-sentence? Does any passage of 12 or more words appear twice? The last check catches a "continue" message that rewrote what was already there.
-
-Here's what the example scored, out of 24 requirements with the right fact:
-
-| Way | Run 1 | Run 2 | Run 3 | Requests per run |
-|---|---|---|---|---|
-| One request, 4,000 | 8 | 0 | 5 | 1 |
-| Continue after each stop | 14 | 23 | 24 | 4, 5, 5 |
-| Resume with a token, 4,000 | 3 | 4 | 0 | 1 |
-| Thinking turned off, 4,000 | 20 | 24 | 19 | 1 |
-| A bigger limit, 16,000 | 24 | 23 | 23 | 1 |
-
-![Dot chart of the five ways, three runs each](<a href="https://brinvik.com/claude-news/2026-12-22-claude-tilbud-afbrudt/brinvik-tra-info-2-en-1600x1000.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-22-claude-tilbud-afbrudt/brinvik-tra-info-2-en-1600x1000.png</a>)
-
-## Step 5: read the failures, not the averages
-
-The table hides the most useful thing in the test. In the first "continue" run, Claude finished requirement 14 and closed the answer with a neat final sentence. Ten requirements were missing, and nothing in the text said so. In two of the three "continue" runs, a new message also started over on a heading that was already half written, so the same heading appeared twice, the first copy broken off mid-word.
-
-Those are the failures a customer finds. An average of 20 out of 24 doesn't tell you that one in three answers stopped early and looked done.
-
-## Step 6: check whether resuming actually resumes
-
-The resume row scored 3, 4 and 0 because no token ever came. The example went on to test that separately:
-
-| Requests at | Stops | With a token |
-|---|---|---|
-| 2,000 to 8,000 tokens, Haiku 5.5 and Sonnet 5.6 | 18 | 0 |
-| 32,768 tokens, Anthropic's own example | 2 | 2 |
-
-[Anthropic says](<a href="https://platform.claude.com/docs/en/build-with-claude/resumption-requests" target="_blank" rel="noopener noreferrer">https://platform.claude.com/docs/en/build-with-claude/resumption-requests</a>) a short response might not get a token, and requests with an output format or strict tools get none. The line isn't published. The test can only say it was somewhere above 8,000 tokens for these requests. So test it on your own documents before you build a pipeline that depends on it.
-
-## Step 7: put a price on each way
-
-Count the cost per complete answer, not per request. Resuming requests and continue messages both send the earlier output again as input ([pricing](<a href="https://platform.claude.com/docs/en/build-with-claude/resumption-pricing))" target="_blank" rel="noopener noreferrer">https://platform.claude.com/docs/en/build-with-claude/resumption-pricing))</a>, so a loop costs more than its output suggests. In the example on Claude Haiku 5.5:
-
-- One request with room for everything: 0.56 cents per complete answer, 62 seconds on average.
-- Continue after each stop: 1.10 cents, 97 seconds.
-
-The whole three-round test cost 0.88 dollars at list price.
-
-## What to do with the result
-
-For the example tender, the answer was plain: give the answer room in one request, then check it. If your documents are longer than any limit you'd want to pay for, switch on Resumable Messages with your own spend cap, and keep the check behind it. If no token comes, use the documented fallback and mark that answer for a person.
-
-## Common mistakes when running a test like this
-
-**Choosing the limit before looking at the thinking.** The first round of the example wasted itself on 2,000 tokens per request because the model needed most of that to plan. Run one generous request first and read the token counts.
-
-**Counting requests instead of complete answers.** A loop that finishes in five requests and one that finishes in one can't be compared per request. Compare cost and time per answer that passed the check.
-
-**Grading with knowledge of the method.** When you read answers knowing which way produced them, you forgive the one you expected to win. Let the script score them, and read the failures blind if you can.
-
-**Trusting the last line.** An answer that ends with a tidy closing sentence feels finished. In the example, the run that stopped after requirement 14 ended exactly like that. Count the requirements.
-
-**Changing the key after the results.** If a fact turns out to be phrased badly, fix it for the next test and say so. Don't re-score the old runs with a key you wrote after seeing them.
-
-**Testing only the happy path of resuming.** If you switch on Resumable Messages, test the case where no token comes as carefully as the case where one does. In the example, the case without a token was the only one that happened on the tender itself.
-
-**Forgetting the output format.** If your tool asks Claude for JSON, Anthropic's documentation says those requests pause with no token. Plan the limit for the whole answer instead.
-
-**Reading only the summary table.** The table says the continue loop averaged well. The transcripts say one of its answers stopped after requirement 14 and looked finished. Open at least the worst run of every way before you decide.
-
-## A checklist to copy
-
-- The answer key is written before the first run, and frozen.
-- Every way is run at least three times on the same prompt.
-- Stop reason, token counts and resumption type are stored for every request.
-- Every answer is scored by script: heading once, fact present, no repeats, not cut off.
-- The failures are read one by one, not only counted.
-- Cost is counted per complete answer.
-- A person reads anything that goes to a customer.
-
-## Where the example lives
-
-The full write-up, with a film and a demo of all 15 tender runs, is [Resumable Messages tested on a 24-requirement tender](<a href="https://brinvik.com/en/journal/claude-resumable-messages-ai-rfp-response?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-tilbud-afbrudt&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/journal/claude-resumable-messages-ai-rfp-response?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-22-claude-tilbud-afbrudt&utm_content=githubpages-en)</a>. The script that resumes with a spend cap and the requirement check are free on [the page for the script and the check](<a href="https://brinvik.com/en/resources/finish-long-answer?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-tilbud-afbrudt&amp;utm_content=githubpages-asset)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/finish-long-answer?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-22-claude-tilbud-afbrudt&utm_content=githubpages-asset)</a>. There's [a Danish version](<a href="https://brinvik.com/da/journal/claude-resumable-messages-ai-til-tilbud?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-tilbud-afbrudt&amp;utm_content=githubpages-da" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/journal/claude-resumable-messages-ai-til-tilbud?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-22-claude-tilbud-afbrudt&utm_content=githubpages-da</a>) of the article, and if you'd rather have this done for your own documents, it's part of [AI advisory](<a href="https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-tilbud-afbrudt&amp;utm_content=githubpages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-22-claude-tilbud-afbrudt&utm_content=githubpages-service)</a>.
-
-It's one invented tender, three runs per way and one model on the tender. Treat it as a method, not a verdict.
+<p><img alt="Five paper strips, one for each way of finishing a long answer" src="https://brinvik.com/claude-news/2026-12-22-claude-tilbud-afbrudt/brinvik-tra-cover-en-1920x1080.png" /></p>
+<p>An AI RFP response can look finished and be half done. A language model writes until it reaches the token limit you set, and then it stops, even mid-word. If the last section it wrote ends neatly, nobody notices the rest is missing until a buyer does. This guide is a method for finding out whether that happens with your own documents, with a worked example from a test I had Claude Code run on 22 December 2026.</p>
+<h2>Why it happens</h2>
+<p>Every call to Claude has a cap on output tokens, called <code>max_tokens</code>. Tokens are the small pieces of text the model writes. Two things eat that budget: the answer, and the model's thinking before the answer. On Claude Haiku 5.5, <a href="https://platform.claude.com/docs/en/build-with-claude/thinking" target="_blank" rel="noopener">thinking is on by default</a> and counts toward the cap.</p>
+<p>So a document that's long enough, or a model that thinks hard enough, will hit the limit before the end. The fix isn't always "raise the limit", but you can't choose until you've measured.</p>
+<h2>Step 1: write the answer key first</h2>
+<p>Take a real document type you produce often: a tender answer, a proposal, a long report. List what a complete one must contain, as separate items. For a tender that's the requirements. For each item, write one fact the section must state, and a simple pattern that finds it.</p>
+<p>In the example, an invented municipal tender had 24 requirements, and each had one fact from an invented supplier's fact sheet:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Fact the answer must state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K2 Delivery time</td>
+<td>delivery within 48 hours</td>
+</tr>
+<tr>
+<td>K3 Environmental certification</td>
+<td>ISO 14001</td>
+</tr>
+<tr>
+<td>K5 Warehouses</td>
+<td>two, in Vejle and Aalborg</td>
+</tr>
+<tr>
+<td>K14 Price adjustment</td>
+<td>once a year, by the net price index</td>
+</tr>
+<tr>
+<td>K24 Financial capacity</td>
+<td>revenue of 84 million kroner in 2025</td>
+</tr>
+</tbody>
+</table>
+<p>Write this before you run anything, and don't change it afterwards. Otherwise you'll end up grading the answers you got.</p>
+<h2>Step 2: decide what you'll compare</h2>
+<p>Pick a few ways of producing the whole document and run each of them on the same prompt. The example compared five:</p>
+<ol>
+<li>One request with a small limit (4,000 tokens).</li>
+<li>The same, plus a new message after every stop: "continue exactly where you stopped".</li>
+<li>The same small limit with Resumable Messages switched on, sending the token back after each stop.</li>
+<li>One request at 4,000 tokens with thinking turned off.</li>
+<li>One request with room for the whole document (16,000 tokens).</li>
+</ol>
+<p>Run each at least three times. One run tells you almost nothing; three tell you whether a result repeats.</p>
+<h2>Step 3: record the stop reason for every request</h2>
+<p>This is the step people skip, and it's the one that explains everything else. For every request, store the <code>stop_reason</code>, the input and output token counts, and the thinking tokens if the response reports them. With Resumable Messages, also store <code>stop_details.resumption.type</code>.</p>
+<p>In the example, this is what turned a confusing first round into a clear second one. With 2,000 tokens per request, two of three single requests had no answer at all: the whole budget had gone on thinking. Without the token counts, that looks like a model failing the task.</p>
+<h2>Step 4: score every answer the same way</h2>
+<p>Use a script, not your eyes. For each answer: does every requirement have its own heading, once? Does each section contain its fact? Does the answer end mid-sentence? Does any passage of 12 or more words appear twice? The last check catches a "continue" message that rewrote what was already there.</p>
+<p>Here's what the example scored, out of 24 requirements with the right fact:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Run 1</th>
+<th>Run 2</th>
+<th>Run 3</th>
+<th>Requests per run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One request, 4,000</td>
+<td>8</td>
+<td>0</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Continue after each stop</td>
+<td>14</td>
+<td>23</td>
+<td>24</td>
+<td>4, 5, 5</td>
+</tr>
+<tr>
+<td>Resume with a token, 4,000</td>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Thinking turned off, 4,000</td>
+<td>20</td>
+<td>24</td>
+<td>19</td>
+<td>1</td>
+</tr>
+<tr>
+<td>A bigger limit, 16,000</td>
+<td>24</td>
+<td>23</td>
+<td>23</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Dot chart of the five ways, three runs each" src="https://brinvik.com/claude-news/2026-12-22-claude-tilbud-afbrudt/brinvik-tra-info-2-en-1600x1000.png" /></p>
+<h2>Step 5: read the failures, not the averages</h2>
+<p>The table hides the most useful thing in the test. In the first "continue" run, Claude finished requirement 14 and closed the answer with a neat final sentence. Ten requirements were missing, and nothing in the text said so. In two of the three "continue" runs, a new message also started over on a heading that was already half written, so the same heading appeared twice, the first copy broken off mid-word.</p>
+<p>Those are the failures a customer finds. An average of 20 out of 24 doesn't tell you that one in three answers stopped early and looked done.</p>
+<h2>Step 6: check whether resuming actually resumes</h2>
+<p>The resume row scored 3, 4 and 0 because no token ever came. The example went on to test that separately:</p>
+<table>
+<thead>
+<tr>
+<th>Requests at</th>
+<th>Stops</th>
+<th>With a token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2,000 to 8,000 tokens, Haiku 5.5 and Sonnet 5.6</td>
+<td>18</td>
+<td>0</td>
+</tr>
+<tr>
+<td>32,768 tokens, Anthropic's own example</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://platform.claude.com/docs/en/build-with-claude/resumption-requests" target="_blank" rel="noopener">Anthropic says</a> a short response might not get a token, and requests with an output format or strict tools get none. The line isn't published. The test can only say it was somewhere above 8,000 tokens for these requests. So test it on your own documents before you build a pipeline that depends on it.</p>
+<h2>Step 7: put a price on each way</h2>
+<p>Count the cost per complete answer, not per request. Resuming requests and continue messages both send the earlier output again as input (<a href="https://platform.claude.com/docs/en/build-with-claude/resumption-pricing" target="_blank" rel="noopener">pricing</a>), so a loop costs more than its output suggests. In the example on Claude Haiku 5.5:</p>
+<ul>
+<li>One request with room for everything: 0.56 cents per complete answer, 62 seconds on average.</li>
+<li>Continue after each stop: 1.10 cents, 97 seconds.</li>
+</ul>
+<p>The whole three-round test cost 0.88 dollars at list price.</p>
+<h2>What to do with the result</h2>
+<p>For the example tender, the answer was plain: give the answer room in one request, then check it. If your documents are longer than any limit you'd want to pay for, switch on Resumable Messages with your own spend cap, and keep the check behind it. If no token comes, use the documented fallback and mark that answer for a person.</p>
+<h2>Common mistakes when running a test like this</h2>
+<p><strong>Choosing the limit before looking at the thinking.</strong> The first round of the example wasted itself on 2,000 tokens per request because the model needed most of that to plan. Run one generous request first and read the token counts.</p>
+<p><strong>Counting requests instead of complete answers.</strong> A loop that finishes in five requests and one that finishes in one can't be compared per request. Compare cost and time per answer that passed the check.</p>
+<p><strong>Grading with knowledge of the method.</strong> When you read answers knowing which way produced them, you forgive the one you expected to win. Let the script score them, and read the failures blind if you can.</p>
+<p><strong>Trusting the last line.</strong> An answer that ends with a tidy closing sentence feels finished. In the example, the run that stopped after requirement 14 ended exactly like that. Count the requirements.</p>
+<p><strong>Changing the key after the results.</strong> If a fact turns out to be phrased badly, fix it for the next test and say so. Don't re-score the old runs with a key you wrote after seeing them.</p>
+<p><strong>Testing only the happy path of resuming.</strong> If you switch on Resumable Messages, test the case where no token comes as carefully as the case where one does. In the example, the case without a token was the only one that happened on the tender itself.</p>
+<p><strong>Forgetting the output format.</strong> If your tool asks Claude for JSON, Anthropic's documentation says those requests pause with no token. Plan the limit for the whole answer instead.</p>
+<p><strong>Reading only the summary table.</strong> The table says the continue loop averaged well. The transcripts say one of its answers stopped after requirement 14 and looked finished. Open at least the worst run of every way before you decide.</p>
+<h2>A checklist to copy</h2>
+<ul>
+<li>The answer key is written before the first run, and frozen.</li>
+<li>Every way is run at least three times on the same prompt.</li>
+<li>Stop reason, token counts and resumption type are stored for every request.</li>
+<li>Every answer is scored by script: heading once, fact present, no repeats, not cut off.</li>
+<li>The failures are read one by one, not only counted.</li>
+<li>Cost is counted per complete answer.</li>
+<li>A person reads anything that goes to a customer.</li>
+</ul>
+<h2>Where the example lives</h2>
+<p>The full write-up, with a film and a demo of all 15 tender runs, is <a href="https://brinvik.com/en/journal/claude-resumable-messages-ai-rfp-response?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-tilbud-afbrudt&amp;utm_content=githubpages-en" target="_blank" rel="noopener">Resumable Messages tested on a 24-requirement tender</a>. The script that resumes with a spend cap and the requirement check are free on <a href="https://brinvik.com/en/resources/finish-long-answer?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-tilbud-afbrudt&amp;utm_content=githubpages-asset" target="_blank" rel="noopener">the page for the script and the check</a>. There's <a href="https://brinvik.com/da/journal/claude-resumable-messages-ai-til-tilbud?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-tilbud-afbrudt&amp;utm_content=githubpages-da" target="_blank" rel="noopener">a Danish version</a> of the article, and if you'd rather have this done for your own documents, it's part of <a href="https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-22-claude-tilbud-afbrudt&amp;utm_content=githubpages-service" target="_blank" rel="noopener">AI advisory</a>.</p>
+<p>It's one invented tender, three runs per way and one model on the tender. Treat it as a method, not a verdict.</p>
 </article>
 </main>
 </body>
