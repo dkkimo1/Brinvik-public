@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude for business: how to test it on your own papers in one afternoon</title>
-<meta name="description" content="![A pile of papers with a magnifying glass over one circled line](https://brinvik.com/claude-news/2026-12-24-claude-find-fejl/brinvik-ste-cover-en-1920x1080.png) Claude for business sounds the same in every presentation. What you need to know is narrower: does it find the mistakes in *your* quotes, ">
+<meta name="description" content="Claude for business sounds the same in every presentation. What you need to know is narrower: does it find the mistakes in your quotes, orders and invoices, and how often does it bother you for nothing? This guide shows how to find out in an afternoon, with no code. It ends with the results of...">
 <link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/claude-for-business-how-to-test-it-on-your-own-papers-in-one-afternoon.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Claude for business: how to test it on your own papers in one afternoon">
-<meta property="og:description" content="![A pile of papers with a magnifying glass over one circled line](https://brinvik.com/claude-news/2026-12-24-claude-find-fejl/brinvik-ste-cover-en-1920x1080.png) Claude for business sounds the same in every presentation. What you need to know is narrower: does it find the mistakes in *your* quotes, ">
+<meta property="og:description" content="Claude for business sounds the same in every presentation. What you need to know is narrower: does it find the mistakes in your quotes, orders and invoices, and how often does it bother you for nothing? This guide shows how to find out in an afternoon, with no code. It ends with the results of...">
 <meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/claude-for-business-how-to-test-it-on-your-own-papers-in-one-afternoon.html">
 <meta property="article:published_time" content="2026-12-29T10:40:03.000Z">
 <style>
@@ -19,7 +19,9 @@ time{color:#656d76;font-size:.9em}
 article{margin-top:28px}
 img{max-width:100%;height:auto;border-radius:8px}
 .cover{margin:24px 0 0}.cover img{display:block;width:100%}
-a{color:#0969da}
+a{color:#0969da;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left}
+blockquote{margin:0;padding:0 1em;border-left:4px solid #d0d7de}pre{background:#f6f8fa;padding:14px;overflow-x:auto;border-radius:8px}
 </style>
 </head>
 <body>
@@ -27,54 +29,67 @@ a{color:#0969da}
 <h1>Claude for business: how to test it on your own papers in one afternoon</h1>
 <time datetime="2026-12-29T10:40:03.000Z">December 29, 2026</time>
 <article>
-![A pile of papers with a magnifying glass over one circled line](<a href="https://brinvik.com/claude-news/2026-12-24-claude-find-fejl/brinvik-ste-cover-en-1920x1080.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-24-claude-find-fejl/brinvik-ste-cover-en-1920x1080.png</a>)
-
-Claude for business sounds the same in every presentation. What you need to know is narrower: does it find the mistakes in *your* quotes, orders and invoices, and how often does it bother you for nothing? This guide shows how to find out in an afternoon, with no code. It ends with the results of the same method on an invented pile, so you have something to compare with.
-
-## What you need
-
-- Ten old cases where you know what went wrong
-- The papers for each case as PDF files, not photos
-- Access to Claude, with Sonnet 5.6 chosen as the model
-- A sheet with five columns
-- Two hours without meetings
-
-You don't need a developer. You do need somebody who remembers the cases, because the whole method rests on knowing the answer beforehand.
-
-## Step 1: choose the ten cases
-
-Look for cases that cost you something: money, a customer, an evening. Good places to look are credit notes, complaints, and the folder everybody calls "problems".
-
-Mix the kinds. If all ten are wrong totals, you'll only learn whether Claude can multiply.
-
-| Kind | Example |
-|---|---|
-| Arithmetic | The dinner is multiplied wrong |
-| Rate or rule | VAT at the wrong percentage |
-| Two papers disagree | Another price than the one agreed |
-| Identity | A bank account with two digits swapped |
-| Time and place | The bus leaves before the programme ends |
-| Something missing | A day with no lunch |
-| Outside knowledge | A postcode from another city |
-
-Aim for at least three cases from the last two rows. In my test those were the ones that separated a good model from a very good one.
-
-## Step 2: write the answers down first
-
-For each case, write one line: which paper, what's wrong, what it should have said. Do it before you open Claude. It's tempting to skip, and it's the step that makes the rest worth doing. If you write the answer afterwards, you'll find yourself being generous.
-
-Add two or three cases where nothing is wrong. You want to know what it does with clean papers, because most of yours are.
-
-## Step 3: take out what you can't share
-
-Check what your agreement with Anthropic covers before you send papers about customers or staff. When in doubt, replace names, civil registration numbers and addresses. Leave amounts, dates and account numbers consistent across the papers, or you'll remove the mistake together with the name.
-
-## Step 4: use one message for all of them
-
-Write one message and don't change it between cases. This one worked in my test, in Danish and with small changes to the first and last lines:
-
-```
-Here are the papers for our kick-off. Find the mistakes before we pay or send anything on.
+<p><img alt="A pile of papers with a magnifying glass over one circled line" src="https://brinvik.com/claude-news/2026-12-24-claude-find-fejl/brinvik-ste-cover-en-1920x1080.png" /></p>
+<p>Claude for business sounds the same in every presentation. What you need to know is narrower: does it find the mistakes in <em>your</em> quotes, orders and invoices, and how often does it bother you for nothing? This guide shows how to find out in an afternoon, with no code. It ends with the results of the same method on an invented pile, so you have something to compare with.</p>
+<h2>What you need</h2>
+<ul>
+<li>Ten old cases where you know what went wrong</li>
+<li>The papers for each case as PDF files, not photos</li>
+<li>Access to Claude, with Sonnet 5.6 chosen as the model</li>
+<li>A sheet with five columns</li>
+<li>Two hours without meetings</li>
+</ul>
+<p>You don't need a developer. You do need somebody who remembers the cases, because the whole method rests on knowing the answer beforehand.</p>
+<h2>Step 1: choose the ten cases</h2>
+<p>Look for cases that cost you something: money, a customer, an evening. Good places to look are credit notes, complaints, and the folder everybody calls "problems".</p>
+<p>Mix the kinds. If all ten are wrong totals, you'll only learn whether Claude can multiply.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arithmetic</td>
+<td>The dinner is multiplied wrong</td>
+</tr>
+<tr>
+<td>Rate or rule</td>
+<td>VAT at the wrong percentage</td>
+</tr>
+<tr>
+<td>Two papers disagree</td>
+<td>Another price than the one agreed</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>A bank account with two digits swapped</td>
+</tr>
+<tr>
+<td>Time and place</td>
+<td>The bus leaves before the programme ends</td>
+</tr>
+<tr>
+<td>Something missing</td>
+<td>A day with no lunch</td>
+</tr>
+<tr>
+<td>Outside knowledge</td>
+<td>A postcode from another city</td>
+</tr>
+</tbody>
+</table>
+<p>Aim for at least three cases from the last two rows. In my test those were the ones that separated a good model from a very good one.</p>
+<h2>Step 2: write the answers down first</h2>
+<p>For each case, write one line: which paper, what's wrong, what it should have said. Do it before you open Claude. It's tempting to skip, and it's the step that makes the rest worth doing. If you write the answer afterwards, you'll find yourself being generous.</p>
+<p>Add two or three cases where nothing is wrong. You want to know what it does with clean papers, because most of yours are.</p>
+<h2>Step 3: take out what you can't share</h2>
+<p>Check what your agreement with Anthropic covers before you send papers about customers or staff. When in doubt, replace names, civil registration numbers and addresses. Leave amounts, dates and account numbers consistent across the papers, or you'll remove the mistake together with the name.</p>
+<h2>Step 4: use one message for all of them</h2>
+<p>Write one message and don't change it between cases. This one worked in my test, in Danish and with small changes to the first and last lines:</p>
+<pre><code>Here are the papers for our kick-off. Find the mistakes before we pay or send anything on.
 Document 02 is what we agreed, so it's right when the papers disagree.
 
 Do it in this order:
@@ -84,83 +99,100 @@ Do it in this order:
 4. Before you put a mistake on the list, look for an explanation in the papers. If the difference is explained, it isn't a mistake.
 
 For each mistake, write which document, the exact text, what's wrong, and what it should say.
-```
-
-Change the first line and the number of the document that counts. Start a new chat for each case, so nothing carries over from the last one.
-
-## Step 5: run every case twice
-
-The same papers can give two different answers. In my hardest round, Sonnet 5.6 found 9, 10, 10 and 8 of the same ten mistakes in four runs. One run is an anecdote. Two won't settle it either, but they show you some of the mistakes that come and go. Run the cases that matter most four times.
-
-## Step 6: count three things
-
-For each run, fill in the sheet:
-
-| Case | Known mistakes | Found | False alarms | New mistakes |
-|---|---|---|---|---|
-| 1 | 2 | 2 | 0 | 1 |
-| 2 | 1 | 0 | 1 | 0 |
-
-The rows above are made up to show the layout.
-
-*Found* is the number everybody asks for. *False alarms* decides whether people keep using it, because each one costs somebody a few minutes. *New mistakes* are the ones Claude finds that you didn't have on your list. Look them up in the papers before you count them.
-
-## Step 7: decide
-
-Three outcomes, three answers:
-
-- **It finds nearly everything and rarely bothers you.** Make it a routine before each payment. When the routine has run for a month, consider an agent that starts by itself when an invoice arrives.
-- **It finds the sums and misses the rest.** Use it for the sums. That's still most of the reading. Keep a person on the plan as a whole.
-- **It misses things you'd expect it to see.** Check the files first. Photos and poor scans are the usual suspect. If the files are fine, stop here. You've spent an afternoon.
-
-Whatever the outcome, a person approves the payment.
-
-## What the same method showed on an invented pile
-
-I had Claude Code write 12 papers for an invented company kick-off, 13 pages, with 25 planted mistakes and seven traps that look wrong but aren't. The answers were locked before the first run. It was prompted by [Anthropic's launch of Claude Sonnet 5.6](<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6</a>) on 21 December 2026, which says an outside tester saw it find 94 percent of planted mistakes in 540 pages, against 65 percent for Sonnet 5.5.
-
-| Pile | Sonnet 5.6 | Sonnet 5.5 |
-|---|---|---|
-| 13 pages, 25 mistakes, four runs | All 25 every time, 25 seconds | All 25 every time, 46 seconds |
-| 129 pages, 25 mistakes, four runs | All 25 every time, 46 seconds | All 25 every time, 65 seconds |
-| The 13 pages as poor phone photos, four runs | Missed one in three runs | Missed none, one false alarm in three runs |
-| Ten hard mistakes, four runs | 37 of 40 | 28 of 40 |
-
-![Ten mistakes with four dots for each model. Sonnet 5.5 found 28 of 40, Sonnet 5.6 found 37 of 40.](<a href="https://brinvik.com/claude-news/2026-12-24-claude-find-fejl/brinvik-ste-info-2-en-1600x1000.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/claude-news/2026-12-24-claude-find-fejl/brinvik-ste-info-2-en-1600x1000.png</a>)
-
-Three things from that test are useful when you read your own sheet.
-
-**The amount of paper didn't matter.** Ten times as many pages gave the same count. If Claude misses something in your cases, a shorter pile probably isn't the cure.
-
-**The quality of the file did.** Clean PDFs gave no misses and no false alarms on the ordinary mistakes. Photos gave both.
-
-**The kind of mistake mattered most.** Wrong sums, wrong dates and swapped digits were found every time. The missing lunch was found in three of four runs by the new model and never by the old one. The wrong postcode was found in two of four runs by the new one and never by the old one.
-
-## Limits
-
-The pile was written for the test, in Danish, by the same family of models that read it. The runs were few. Everything went through Claude's API at each model's own default settings, and the app may behave differently. Nobody measured what a person would have found. So use the table as something to hold your own sheet up against, not as a forecast of it.
-
-## If you want to go further
-
-Two small additions make the sheet more useful. Note the time from the moment you add the files to the moment you've looked up the last finding, because that's the real cost of a case. And ask the person who usually checks the papers to do two of the cases without help. It isn't a contest, and two cases prove nothing, but it tends to settle where the machine should go first and where the person should.
-
-## Common ways to fool yourself
-
-**Telling it what to look for.** "Check the bank account" turns a search into a yes or no question. Ask for mistakes, and see if it gets there by itself.
-
-**Leaving the agreement out.** If the paper that shows the mistake isn't in the pile, a miss says nothing about Claude.
-
-**Counting the good run.** If one of two runs found it, write one of two.
-
-**Testing on easy cases only.** A perfect score feels like an answer. In my test it was a sign that the mistakes were too easy, and the useful part came afterwards.
-
-**Forgetting the clean cases.** A model that reports three mistakes in every pile looks brilliant until you give it a pile with none.
-
-## Afterwards
-
-Keep the ten cases, the answers and the message in one folder. When a new model comes out, or someone rewrites the message, run them again. It takes an hour the second time, and you'll know whether the change helped before it reaches a real invoice.
-
-The film, the prompt and a playable version of the quote are in [the full article](<a href="https://brinvik.com/en/journal/claude-for-business-find-mistakes-sonnet-5-6?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-24-claude-find-fejl&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/journal/claude-for-business-find-mistakes-sonnet-5-6?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-24-claude-find-fejl&utm_content=githubpages-en)</a>, which is also [available in Danish](<a href="https://brinvik.com/da/journal/claude-sonnet-5-6-ai-agenter-find-fejl?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-24-claude-find-fejl&amp;utm_content=githubpages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/journal/claude-sonnet-5-6-ai-agenter-find-fejl?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-24-claude-find-fejl&utm_content=githubpages-da)</a>. If you'd like somebody to run the afternoon with you, that's part of [AI advisory](<a href="https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-24-claude-find-fejl&amp;utm_content=githubpages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&utm_medium=article&utm_campaign=2026-12-24-claude-find-fejl&utm_content=githubpages-service)</a>.
+</code></pre>
+<p>Change the first line and the number of the document that counts. Start a new chat for each case, so nothing carries over from the last one.</p>
+<h2>Step 5: run every case twice</h2>
+<p>The same papers can give two different answers. In my hardest round, Sonnet 5.6 found 9, 10, 10 and 8 of the same ten mistakes in four runs. One run is an anecdote. Two won't settle it either, but they show you some of the mistakes that come and go. Run the cases that matter most four times.</p>
+<h2>Step 6: count three things</h2>
+<p>For each run, fill in the sheet:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Known mistakes</th>
+<th>Found</th>
+<th>False alarms</th>
+<th>New mistakes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The rows above are made up to show the layout.</p>
+<p><em>Found</em> is the number everybody asks for. <em>False alarms</em> decides whether people keep using it, because each one costs somebody a few minutes. <em>New mistakes</em> are the ones Claude finds that you didn't have on your list. Look them up in the papers before you count them.</p>
+<h2>Step 7: decide</h2>
+<p>Three outcomes, three answers:</p>
+<ul>
+<li><strong>It finds nearly everything and rarely bothers you.</strong> Make it a routine before each payment. When the routine has run for a month, consider an agent that starts by itself when an invoice arrives.</li>
+<li><strong>It finds the sums and misses the rest.</strong> Use it for the sums. That's still most of the reading. Keep a person on the plan as a whole.</li>
+<li><strong>It misses things you'd expect it to see.</strong> Check the files first. Photos and poor scans are the usual suspect. If the files are fine, stop here. You've spent an afternoon.</li>
+</ul>
+<p>Whatever the outcome, a person approves the payment.</p>
+<h2>What the same method showed on an invented pile</h2>
+<p>I had Claude Code write 12 papers for an invented company kick-off, 13 pages, with 25 planted mistakes and seven traps that look wrong but aren't. The answers were locked before the first run. It was prompted by <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic's launch of Claude Sonnet 5.6</a> on 21 December 2026, which says an outside tester saw it find 94 percent of planted mistakes in 540 pages, against 65 percent for Sonnet 5.5.</p>
+<table>
+<thead>
+<tr>
+<th>Pile</th>
+<th>Sonnet 5.6</th>
+<th>Sonnet 5.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13 pages, 25 mistakes, four runs</td>
+<td>All 25 every time, 25 seconds</td>
+<td>All 25 every time, 46 seconds</td>
+</tr>
+<tr>
+<td>129 pages, 25 mistakes, four runs</td>
+<td>All 25 every time, 46 seconds</td>
+<td>All 25 every time, 65 seconds</td>
+</tr>
+<tr>
+<td>The 13 pages as poor phone photos, four runs</td>
+<td>Missed one in three runs</td>
+<td>Missed none, one false alarm in three runs</td>
+</tr>
+<tr>
+<td>Ten hard mistakes, four runs</td>
+<td>37 of 40</td>
+<td>28 of 40</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Ten mistakes with four dots for each model. Sonnet 5.5 found 28 of 40, Sonnet 5.6 found 37 of 40." src="https://brinvik.com/claude-news/2026-12-24-claude-find-fejl/brinvik-ste-info-2-en-1600x1000.png" /></p>
+<p>Three things from that test are useful when you read your own sheet.</p>
+<p><strong>The amount of paper didn't matter.</strong> Ten times as many pages gave the same count. If Claude misses something in your cases, a shorter pile probably isn't the cure.</p>
+<p><strong>The quality of the file did.</strong> Clean PDFs gave no misses and no false alarms on the ordinary mistakes. Photos gave both.</p>
+<p><strong>The kind of mistake mattered most.</strong> Wrong sums, wrong dates and swapped digits were found every time. The missing lunch was found in three of four runs by the new model and never by the old one. The wrong postcode was found in two of four runs by the new one and never by the old one.</p>
+<h2>Limits</h2>
+<p>The pile was written for the test, in Danish, by the same family of models that read it. The runs were few. Everything went through Claude's API at each model's own default settings, and the app may behave differently. Nobody measured what a person would have found. So use the table as something to hold your own sheet up against, not as a forecast of it.</p>
+<h2>If you want to go further</h2>
+<p>Two small additions make the sheet more useful. Note the time from the moment you add the files to the moment you've looked up the last finding, because that's the real cost of a case. And ask the person who usually checks the papers to do two of the cases without help. It isn't a contest, and two cases prove nothing, but it tends to settle where the machine should go first and where the person should.</p>
+<h2>Common ways to fool yourself</h2>
+<p><strong>Telling it what to look for.</strong> "Check the bank account" turns a search into a yes or no question. Ask for mistakes, and see if it gets there by itself.</p>
+<p><strong>Leaving the agreement out.</strong> If the paper that shows the mistake isn't in the pile, a miss says nothing about Claude.</p>
+<p><strong>Counting the good run.</strong> If one of two runs found it, write one of two.</p>
+<p><strong>Testing on easy cases only.</strong> A perfect score feels like an answer. In my test it was a sign that the mistakes were too easy, and the useful part came afterwards.</p>
+<p><strong>Forgetting the clean cases.</strong> A model that reports three mistakes in every pile looks brilliant until you give it a pile with none.</p>
+<h2>Afterwards</h2>
+<p>Keep the ten cases, the answers and the message in one folder. When a new model comes out, or someone rewrites the message, run them again. It takes an hour the second time, and you'll know whether the change helped before it reaches a real invoice.</p>
+<p>The film, the prompt and a playable version of the quote are in <a href="https://brinvik.com/en/journal/claude-for-business-find-mistakes-sonnet-5-6?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-24-claude-find-fejl&amp;utm_content=githubpages-en" target="_blank" rel="noopener">the full article</a>, which is also <a href="https://brinvik.com/da/journal/claude-sonnet-5-6-ai-agenter-find-fejl?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-24-claude-find-fejl&amp;utm_content=githubpages-da" target="_blank" rel="noopener">available in Danish</a>. If you'd like somebody to run the afternoon with you, that's part of <a href="https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=2026-12-24-claude-find-fejl&amp;utm_content=githubpages-service" target="_blank" rel="noopener">AI advisory</a>.</p>
 </article>
 </main>
 </body>
