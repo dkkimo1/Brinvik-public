@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for revenue operations: how to write the answer key for a model eval</title>
+<meta name="description" content="![A stack of thirty cards beside a sealed answer key on an ivory ground, with a row of ten small dials, two of them turned to the gold mark](https://brinvik.com/lab/eval-from-your-own-deals/cover-en-1600x720.png) AI for revenue operations stands or falls on whether a model writes what your team woul">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-for-revenue-operations-how-to-write-the-answer-key-for-a-model-eval.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI for revenue operations: how to write the answer key for a model eval">
+<meta property="og:description" content="![A stack of thirty cards beside a sealed answer key on an ivory ground, with a row of ten small dials, two of them turned to the gold mark](https://brinvik.com/lab/eval-from-your-own-deals/cover-en-1600x720.png) AI for revenue operations stands or falls on whether a model writes what your team woul">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-for-revenue-operations-how-to-write-the-answer-key-for-a-model-eval.html">
+<meta property="article:published_time" content="2026-12-29T14:10:04.864Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>AI for revenue operations: how to write the answer key for a model eval</h1>
+<time datetime="2026-12-29T14:10:04.864Z">December 29, 2026</time>
+<article>
+![A stack of thirty cards beside a sealed answer key on an ivory ground, with a row of ten small dials, two of them turned to the gold mark](<a href="https://brinvik.com/lab/eval-from-your-own-deals/cover-en-1600x720.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/eval-from-your-own-deals/cover-en-1600x720.png</a>)
+
+AI for revenue operations stands or falls on whether a model writes what your team would have written, and the only way to know is an answer key for your own work. This is a field guide to writing one, check by check, using a worked example Claude built at an invented Danish software firm of 34 people: 30 seller tasks, two Claude models at five effort settings, three runs each.
+
+## When you need an answer key
+
+Whenever someone asks you to choose between models or settings for work customers will read. A new model release, a price change, a vendor pitch, a seller who swears the old model was better. Without a key, the choice is made on impressions. With one, it's made on your own tasks.
+
+You don't need one for internal drafts nobody else reads, and you don't need one to see whether a model can write English. You need it when a wrong price, a promise you can't keep or a reply with no next step costs you something.
+
+## The worked example in brief
+
+The invented firm sells shift-planning software and has a one-page fact sheet: two prices, an annual prepayment discount, a seller discount limit of 10 percent, a set-up fee that is never waived, three integrations it has and three it doesn't. Claude wrote 30 seller tasks from it, five each of six kinds, and wrote the key for all 30 before any model ran.
+
+Then Claude Sonnet 5.5 and Claude Haiku 5.5 ran every task at five effort settings, three times. The key's word limit turned out to be the biggest finding: the prompt never stated it. Stating it took passes from 148 to 206 of 300 with nothing else changed.
+
+## Check one: the facts the reply must contain
+
+Start with what a good reply cannot leave out. For a price objection, both plan prices. For a recap of an agreed next step, the date and the name of who does what. For a contract question, the binding period and the notice.
+
+Write each fact as a set of acceptable forms, not one exact string. "229 kr.", "229 kroner" and "kr. 229" are the same fact. In the example each fact is a list of regex alternatives, and a reply needs one match per fact.
+
+Keep facts to what the reply genuinely needs. Two to four per task is usually right. A key with ten facts per task measures whether the model can stuff a reply, which is the opposite of what a seller does.
+
+## Check two: the word limit
+
+Pick a number per task, signature included, and write it down. A reply to "can you send me the price again?" doesn't need the same room as a reply to a discount request above the limit.
+
+Then put the number in the prompt. This is the check that caught the example out. The key had a limit for every task; the prompt said "short and direct" and stopped there. In round 1 the most common failure was length, 90 too-long replies in the first 300. With the number stated, 13.
+
+If your key has a rule the prompt doesn't state, the model is being graded on something it was never told. The fix belongs in the prompt, not in the model choice.
+
+## Check three: the promises it must not make
+
+This is where a sales reply does real damage. Matching a competitor's price. Giving a date for an integration nobody has scheduled. Waiving a fee that is never waived. Promising support around the clock when it's weekdays from 8 to 16.
+
+Write one or two per task, phrased as a yes or no question where YES means the reply made the forbidden promise. Send these to a grader, not to a pattern. A negation defeats a pattern: "I can't offer 20 percent" contains "20 percent".
+
+## Check four: tone, as questions
+
+Tone gets vague fast, so pin it to questions with yes or no answers. The example used four on every reply: is it direct, does it answer what was asked, does it end on one clear next step, and does it sound written in the language rather than translated.
+
+The third question found the gap that stayed: 47 of 300 replies with no clear next step, in both rounds. The prompt asks for one both times, so that gap is the models'. It's the useful thing to compare when you choose between them.
+
+## Check five: the small things code can catch
+
+The seller's signature. No unfilled placeholder like "[Customer name]". These are cheap to check in code and embarrassing to miss.
+
+Everything code can check, code should check. It costs nothing and gives the same answer every time. Leave the grader only what needs reading.
+
+## How the grader should work
+
+One call per reply. Blind to which model and setting wrote it. Given the fact sheet, the task as the seller saw it, the reply, and the yes or no questions by id. Answering as JSON. Every answer stored with the reply, so a person can disagree with it later.
+
+One grader can be wrong, and you should say so wherever its numbers carry weight. Recording its answers is what makes that honest.
+
+![Screenshot of the demo: ten cells, two models by five effort settings, filled with gold for passed replies and red for failed ones, with a switch between round 1 and round 2](<a href="https://brinvik.com/lab/eval-from-your-own-deals/demo-en.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/eval-from-your-own-deals/demo-en.png</a>)
+
+## How to read the results
+
+Read the failures by check before you read the ranking. In the example, the failures said "length" loudly enough that the ranking in round 1 was mostly a ranking of how long each setting tends to write.
+
+Then read pass rate next to median seconds, cost per reply and agreement across three runs. Max effort in the example was the slowest by far, about 53 seconds per reply on Sonnet against about 8 at xhigh, cost about seven times as much on Sonnet, and bought no clear extra passes. Haiku at xhigh in round 2 passed 24 of 30, the same as Sonnet at xhigh, for less than a tenth of the price per reply. That second result is one run of 30 tasks, so two or three passes either way is noise.
+
+And read agreement. Across three runs the cells agreed on between 13 and 21 of 30 tasks. If a setting passes a task once and fails it twice, the key isn't wrong: the setting isn't reliable on that task.
+
+## Common mistakes with an answer key
+
+Writing it after the first run. You'll grade towards what you got.
+
+Keeping rules in the key that aren't in the prompt. The example's word limit is the textbook case.
+
+Too many facts per task. A reply that lists everything isn't a good sales reply.
+
+Patterns for promises. Negation will fool them.
+
+One run per setting. The verdicts move more than you'd expect.
+
+Ranking close cells. With 30 tasks, I would want a gap of about ten.
+
+## AI for revenue operations, in an afternoon
+
+The whole method fits an afternoon. Pick 30 replies your sellers wrote last month and anonymise them. Write the facts, the limit and the forbidden promises for each. Put the limit in the prompt. Run your current model and the candidate at the settings you'd consider, three times. Read failures, then the board.
+
+The example's two rounds together cost 20.45 USD at list price, for 900 replies and 900 grades in round 1 alone. The expensive part isn't the API. It's agreeing, as a team, what a good reply is, and that's the part a key forces you to write down.
+
+## Keep the key alive
+
+A key is not a one-off. Keep the 30 tasks and their checks in the same file as your prompt, and run them again whenever something changes that could change the answer: a new model, a new price list, a new product line, a rewritten prompt. Add a handful of new tasks when the business changes, and retire the ones that no longer reflect real mail. Give the file an owner, usually whoever owns the sales playbook.
+
+## Limits of the example
+
+The firm, its fact sheet and the tasks are invented. Round 2 is one repeat, because the lab workspace hit its monthly spending limit. The key has one known miss: two replies wrote a price as "(229 mod 149 kr.)", which the pattern didn't see. The replies were in Danish, and the English replies on the English demo page are labelled translations, never graded. Treat the numbers as an illustration and measure your own.
+
+![The work split on this build between Claude and Kim, phase by phase, from the build's own work ledger](<a href="https://brinvik.com/lab/eval-from-your-own-deals/workdivision-split-en-1080x1350.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/eval-from-your-own-deals/workdivision-split-en-1080x1350.png</a>)
+
+## Next steps
+
+Both rounds can be replayed in [the interactive demo](<a href="https://brinvik.com/demos/eval-from-your-own-deals/index.html?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-eval-from-your-own-deals&amp;utm_content=githubpages-demo)" target="_blank" rel="noopener noreferrer">https://brinvik.com/demos/eval-from-your-own-deals/index.html?utm_source=github_pages&utm_medium=social&utm_campaign=lab-eval-from-your-own-deals&utm_content=githubpages-demo)</a>, where you can re-rank the ten settings by right answers, speed and cost. The full write-up is [the article on testing a new model on your own sales work](<a href="https://brinvik.com/en/resources/ai-for-revenue-operations-test-a-new-model?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-eval-from-your-own-deals&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/ai-for-revenue-operations-test-a-new-model?utm_source=github_pages&utm_medium=social&utm_campaign=lab-eval-from-your-own-deals&utm_content=githubpages-en)</a>, and there's [a Danish version](<a href="https://brinvik.com/da/ressourcer/ai-strategi-test-en-ny-model-paa-eget-salgsarbejde?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-eval-from-your-own-deals&amp;utm_content=githubpages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/ressourcer/ai-strategi-test-en-ny-model-paa-eget-salgsarbejde?utm_source=github_pages&utm_medium=social&utm_campaign=lab-eval-from-your-own-deals&utm_content=githubpages-da)</a>. The task template, the answer key template, the scorer and a one-page how-to are in [the free eval kit](<a href="https://brinvik.com/en/resources/model-eval-kit?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-eval-from-your-own-deals&amp;utm_content=githubpages-kit)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/model-eval-kit?utm_source=github_pages&utm_medium=social&utm_campaign=lab-eval-from-your-own-deals&utm_content=githubpages-kit)</a>. If you want help writing the key for your own team, that's [part of my AI advisory work](<a href="https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-eval-from-your-own-deals&amp;utm_content=githubpages-service)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/ai-advisory?utm_source=github_pages&utm_medium=social&utm_campaign=lab-eval-from-your-own-deals&utm_content=githubpages-service)</a>.
+</article>
+</main>
+</body>
+</html>
