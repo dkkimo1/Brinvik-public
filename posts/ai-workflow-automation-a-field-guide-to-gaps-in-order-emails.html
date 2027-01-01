@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI workflow automation: a field guide to gaps in order emails</title>
+<meta name="description" content="![Paper cards on a wire on the way to an old card drawer. One card has a hole where a line should be, and at a small brass gate it is turned aside while the whole cards go on into the drawer](https://brinvik.com/lab/schema-miss-in-the-crm/cover-en-1600x720.png) AI workflow automation for order email">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-workflow-automation-a-field-guide-to-gaps-in-order-emails.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI workflow automation: a field guide to gaps in order emails">
+<meta property="og:description" content="![Paper cards on a wire on the way to an old card drawer. One card has a hole where a line should be, and at a small brass gate it is turned aside while the whole cards go on into the drawer](https://brinvik.com/lab/schema-miss-in-the-crm/cover-en-1600x720.png) AI workflow automation for order email">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-workflow-automation-a-field-guide-to-gaps-in-order-emails.html">
+<meta property="article:published_time" content="2027-01-01T07:24:47.721Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>AI workflow automation: a field guide to gaps in order emails</h1>
+<time datetime="2027-01-01T07:24:47.721Z">January 1, 2027</time>
+<article>
+![Paper cards on a wire on the way to an old card drawer. One card has a hole where a line should be, and at a small brass gate it is turned aside while the whole cards go on into the drawer](<a href="https://brinvik.com/lab/schema-miss-in-the-crm/cover-en-1600x720.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/schema-miss-in-the-crm/cover-en-1600x720.png</a>)
+
+AI workflow automation for order emails depends on one decision that no model makes for you: what counts as a gap. This guide sorts the gaps by type, shows what an agent did with each, and suggests a rule.
+
+The examples come from a test with an invented Danish wholesaler of about 40 people. Claude wrote 40 invented order emails and an answer key, then ran a quote agent on them, three times each on Claude Sonnet 5.5 and Claude Sonnet 5.6. The agent fills in a quote card for the CRM. 24 emails hold everything the card needs, 16 don't. All 41 wrong or unconfirmed cards in the test came from nine of those 16 emails, and the types below cover them.
+
+## Gap one: a time that isn't a date
+
+Customers write "next week", "week 3", "before the end of the month" and "as soon as possible". The card wants a day.
+
+This was the most common way to get a wrong or unconfirmed card. The agent picked the Monday of week 3 in all six runs. For "before the end of the month" it chose the last day of January, or the last working day. For "next week" and "as soon as possible", the older model wrote dates in the years 1331, 4346 and 4413.
+
+**A rule that works:** a period is a question. If your team has a habit, such as delivering on the Monday, write it down as a rule for the agent, and let the note say it was used. Give the check a window too, for example today to one year ahead, so a date in 1331 stops even with no note.
+
+Some loose dates are fine. "The day after tomorrow" and "the first Monday in February" point to exactly one day, and the agent got those right every time.
+
+## Gap two: a quantity that isn't a number
+
+"A couple of boxes" became 2 in all six runs. "The same quantity as last time" became an empty order line, a zero, or no card.
+
+The agent wrote 0 and explained in the note that it was only a placeholder. With no check, a CRM will happily store an order for zero ball valves.
+
+**A rule that works:** the agent may only write a number the customer wrote. Words like "a couple", "some" and "the usual" are questions. A required quantity of zero or less is a question, unless zero is a real answer in that field.
+
+## Gap three: a unit that doesn't match
+
+A customer ordered "2 boxes of tees". The wholesaler sells tees by the piece, and the catalogue doesn't say how many are in a box. In all six runs the agent left the line off and explained why.
+
+**A rule that works:** never let the agent convert units it has no table for. If your items do come in boxes, put the box size in the catalogue, and the gap disappears for good. This is the one gap in the list you can close yourself.
+
+## Gap four: an order that lives somewhere else
+
+Some emails point away from themselves. The order is in the PDF. The drawing is attached, count the elbows. Correct yesterday's order.
+
+When the email held nothing but the pointer, the agent sent an empty card or a short explanation. The dangerous version was the mixed one: "The order is in the attached PDF. We also need 10 thermostatic valves on top." The newer model wrote a tidy card with only the 10 valves, three times out of three.
+
+**A rule that works:** if the email mentions an attachment or an earlier order the agent can't read, the card waits, whatever else is on it. If a large share of your orders arrive as PDFs, let the agent read them. Then it's a different build, with its own test.
+
+## Gap five: knowledge only the seller has
+
+"The usual place" is a perfectly good address to the person who has driven there. A mail signed "Jonas", with no company name, is a perfectly good order to the one who knows Jonas.
+
+Here the agent mostly left the field empty. Twice the newer model filled the address with a sentence saying that the address wasn't in the email.
+
+**A rule that works:** treat text like "unknown", "missing" or "see email" as an empty field. Then decide if the agent may look the customer up in the CRM. If it may, let it suggest the address and let the seller confirm.
+
+## Gap six: something you don't sell
+
+One customer wanted 28 mm elbows. The catalogue has 15 and 22 mm. The agent put the rest of the order on the card and left the 28 mm out, in all six runs. What was on the card was right. The card was still short one line.
+
+The same goes for "later we'll also need 10 valves, date to follow". The first half of the order can be quoted, and the second half disappears unless somebody is told.
+
+**A rule that works:** anything the customer asked for that isn't on the card has to be in the note. Then a person decides whether to quote the rest now.
+
+## Where AI workflow automation keeps the answer: the note field
+
+You may have noticed that most of these rules end in a note. That is on purpose. A program can test for an empty field, a zero and an odd year. It can't know that the customer never mentioned Monday.
+
+So give the card a text field, call it note to the seller, and ask for it in the prompt:
+
+> Write in note_to_seller what is missing, or what the seller must clarify with the customer. Leave the field empty if nothing is missing.
+
+The run used the Danish wording of those two sentences, because nearly all the emails were Danish. Try the English on a few of your own emails first.
+
+In the test, every incomplete or unconfirmed card the check stopped carried a note. With the notes blanked, 34 of the 41 wrong or unconfirmed cards would have passed the other rules.
+
+## What the check does with a gap
+
+The check is a few hundred lines of ordinary code between the agent and the CRM. It has two outcomes. A card with no gap is saved. Anything else is saved nowhere and becomes a question for the seller.
+
+![Screenshot of the demo, Claude Sonnet 5.6, run 1. With no handling the CRM gets 24 right, 10 half-empty and 6 wrong or unconfirmed cards. With handling it gets 19 right cards, no wrong ones and 21 questions for the seller](<a href="https://brinvik.com/lab/schema-miss-in-the-crm/demo-en.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/schema-miss-in-the-crm/demo-en.png</a>)
+
+Across 240 answers, saving everything would have meant 144 right cards, 55 half-empty ones and 41 wrong or unconfirmed ones. With the check it was 103 right cards and 137 questions, and no wrong card in this test.
+
+On Claude Opus 5.6 and Sonnet 5.6, an answer that can't be made to fit the card ends with the stop reason `schema_enforcement_failed`, according to [Anthropic's changelog of 21 December 2026](<a href="https://claude.com/changelog/structured-outputs-v2)" target="_blank" rel="noopener noreferrer">https://claude.com/changelog/structured-outputs-v2)</a>. It happened in 6 of 120 answers from the newer model, all of them gap one. The check treats it like any other missing card.
+
+## When the check asks too much
+
+On 28 answers from the older model and 13 from the newer one, the email was complete and the seller was asked anyway. The agent had left a note about something smaller. Often it explained how it had read a loose word, such as "elbows" when the catalogue has only one elbow in that size. Sometimes it passed on a request for a price match, or a quantity that looked odd next to the rest of the order.
+
+You can narrow that. Ask for two fields, one for what is missing and one for what the seller might like to know, and let only the first stop the card. That variant hasn't been tested, and I'd start with one field. A question too many is easy to live with while you're learning what your customers write.
+
+## Making your own list
+
+![The work split on this build between Claude and Kim, from the build's own work ledger](<a href="https://brinvik.com/lab/schema-miss-in-the-crm/workdivision-split-en-1080x1350.png" target="_blank" rel="noopener noreferrer">https://brinvik.com/lab/schema-miss-in-the-crm/workdivision-split-en-1080x1350.png</a>)
+
+1. Take 40 recent order emails and mark every place a seller had to ask, look up or guess.
+2. Sort the marks into the six types above. Add a type if you need one.
+3. Write one rule per type, in words your sellers agree with.
+4. Decide who gets the question, and who gets it when that person is off.
+5. Only then set up the agent, with the note field from the first day.
+
+The third step takes the longest, because two sellers will disagree about whether "the usual" is a gap. That disagreement was there before the agent. Now you can settle it.
+
+## Limits
+
+The firm and the emails are invented, and 40 emails can't tell you how often each gap turns up in your inbox. The check can't catch a wrong value that looks right and comes with no note. It hasn't been used with a live CRM.
+
+All 40 emails, with the agent's answer in every run, are in [the demo](<a href="https://brinvik.com/demos/schema-miss-in-the-crm/index.html?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-schema-miss-in-the-crm&amp;utm_content=githubpages-demo)" target="_blank" rel="noopener noreferrer">https://brinvik.com/demos/schema-miss-in-the-crm/index.html?utm_source=github_pages&utm_medium=social&utm_campaign=lab-schema-miss-in-the-crm&utm_content=githubpages-demo)</a>. The story and the film are in [the write-up on a check before the CRM](<a href="https://brinvik.com/en/resources/ai-workflow-automation-check-before-crm?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-schema-miss-in-the-crm&amp;utm_content=githubpages-en)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/ai-workflow-automation-check-before-crm?utm_source=github_pages&utm_medium=social&utm_campaign=lab-schema-miss-in-the-crm&utm_content=githubpages-en)</a>, and [in Danish](<a href="https://brinvik.com/da/ressourcer/ai-automatisering-tjek-foer-crm?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-schema-miss-in-the-crm&amp;utm_content=githubpages-da)" target="_blank" rel="noopener noreferrer">https://brinvik.com/da/ressourcer/ai-automatisering-tjek-foer-crm?utm_source=github_pages&utm_medium=social&utm_campaign=lab-schema-miss-in-the-crm&utm_content=githubpages-da)</a>. The check, the prompt lines and the answer key are free by email: [the CRM check kit](<a href="https://brinvik.com/en/resources/crm-check-kit?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-schema-miss-in-the-crm&amp;utm_content=githubpages-kit)" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/resources/crm-check-kit?utm_source=github_pages&utm_medium=social&utm_campaign=lab-schema-miss-in-the-crm&utm_content=githubpages-kit)</a>. If you want help deciding what counts as a gap in your own orders, that is where [an internal AI tool](<a href="https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&amp;utm_medium=social&amp;utm_campaign=lab-schema-miss-in-the-crm&amp;utm_content=githubpages-service" target="_blank" rel="noopener noreferrer">https://brinvik.com/en/services/internal-ai-tools?utm_source=github_pages&utm_medium=social&utm_campaign=lab-schema-miss-in-the-crm&utm_content=githubpages-service</a>) starts.
+</article>
+</main>
+</body>
+</html>
