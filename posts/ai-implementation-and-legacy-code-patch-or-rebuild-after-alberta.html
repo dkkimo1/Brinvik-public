@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI implementation and legacy code: patch or rebuild after Alberta?</title>
+<meta name="description" content="AI implementation has changed one old calculation in software: whether to keep patching a legacy system or to rebuild it. The Government of Alberta's work with Claude is a public example with numbers attached. Alongside a security review of 466 million lines of code in about 20 hours, the province r">
+<link rel="canonical" href="https://dkkimo1.github.io/Brinvik-public/posts/ai-implementation-and-legacy-code-patch-or-rebuild-after-alberta.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI implementation and legacy code: patch or rebuild after Alberta?">
+<meta property="og:description" content="AI implementation has changed one old calculation in software: whether to keep patching a legacy system or to rebuild it. The Government of Alberta's work with Claude is a public example with numbers attached. Alongside a security review of 466 million lines of code in about 20 hours, the province r">
+<meta property="og:url" content="https://dkkimo1.github.io/Brinvik-public/posts/ai-implementation-and-legacy-code-patch-or-rebuild-after-alberta.html">
+<meta property="article:published_time" content="2027-01-02T13:10:04.084Z">
+<style>
+body{margin:0;background:#fff;color:#1f2328;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2em;line-height:1.25;margin:0 0 .4em}
+time{color:#656d76;font-size:.9em}
+article{margin-top:28px}
+img{max-width:100%;height:auto;border-radius:8px}
+.cover{margin:24px 0 0}.cover img{display:block;width:100%}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<main>
+<h1>AI implementation and legacy code: patch or rebuild after Alberta?</h1>
+<time datetime="2027-01-02T13:10:04.084Z">January 2, 2027</time>
+<article>
+<figure></figure>
+
+<p>AI implementation has changed one old calculation in software: whether to keep patching a legacy system or to rebuild it. The Government of Alberta's work with Claude is a public example with numbers attached. Alongside a security review of 466 million lines of code in about 20 hours, the province reports that some old systems could be rebuilt in as little as four to five days, and it plans to consolidate 185 legacy applications in one ministry into 16. If you run a software company or a scale-up sitting on code from its early years, that changes how you should think about technical debt.</p>
+
+<p>The full case is in my article <a href="https://brinvik.com/en/journal/alberta-claude-cybersecurity-code-review?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-alberta-claude-cybersecurity-code-review&amp;utm_content=githubpages-en">Alberta secured 466 million lines of code with Claude in 20 hours</a>. This page is about one decision it raises, written for founders, CTOs and anyone who owns a system nobody dares touch.</p>
+
+<h2>What is technical debt, in money terms?</h2>
+
+<p>Technical debt is the bill that grows when code is left old, insecure and half-documented instead of maintained. It shows up as slower feature work, harder onboarding for new developers, security exposure and, eventually, incidents. Alberta's ministry put its accumulated debt across about 1,280 applications and 3,400 repositories in the billions of dollars. Yours is smaller, but it grows the same way.</p>
+
+<p>For a company that sells software, it is also a commercial risk. Old code, undocumented dependencies and missing tests are a security problem for your customers and a brake on the roadmap they are paying for.</p>
+
+<h2>Why did rebuilding used to lose the argument?</h2>
+
+<p>Because a rebuild was a big, risky, months-long project with no new features at the end of it. The case study's own example makes the scale concrete: a subsidy program portal hand-coded in Java about 25 years ago took five months to build the first time. A rebuild of a system like that used to cost something similar, plus the risk of breaking behaviour nobody had written down. Patching was always cheaper this quarter, so it won, quarter after quarter.</p>
+
+<h2>What changed in Alberta's case?</h2>
+
+<p>According to Anthropic's case study, some of Alberta's systems could be rebuilt in as little as four to five days, the Java portal among them. Where code was too old or too tangled to patch, Claude Code rebuilt it in a newer language. Where a system lacked automated tests, Claude wrote the tests first, which is what makes a rebuild safe: the tests describe what the old system does, and the new one has to pass them.</p>
+
+<p>The consolidation plan, 185 applications into 16 reusable ones with the same functions, is the same idea at portfolio level. It is a plan rather than finished work, and it should be read that way. But it shows where the economics are heading when a rebuild costs days.</p>
+
+<figure></figure>
+
+<h2>So should you rebuild everything?</h2>
+
+<p>No. Speed without verifiability is only faster debt. What made Alberta's speed defensible was the discipline around it: every finding pointed to a file and line, tests came before changes, and no change reached production until an engineer approved it. A fast rebuild without those three things produces a new system with new problems that nobody has documented either.</p>
+
+<p>The useful question is narrower: for this specific system, is patching or rebuilding the cheaper path over the next two years, now that rebuilding can be much faster than it was?</p>
+
+<p>It also helps to separate the two kinds of cost that a legacy system carries. One is the steady cost: the hours each month spent keeping it alive and working around it. The other is the risk cost: what a breach or a long outage in that system would do to you. Patching mainly reduces the second. Rebuilding can reduce both, which is why the comparison changes once a rebuild becomes cheap.</p>
+
+<h2>When does patching still win?</h2>
+
+<ul>
+<li>When the system is stable, rarely changed and well understood, and its security findings are few and local.</li>
+<li>When the system is due to be retired anyway within a short horizon.</li>
+<li>When nobody can describe what correct behaviour looks like, so there is nothing to test a rebuild against yet. Write the tests first; decide afterwards.</li>
+</ul>
+
+<h2>When does rebuilding win?</h2>
+
+<ul>
+<li>When fixes keep landing in the same files, which means the structure itself is the problem.</li>
+<li>When nobody on the team can explain what a part of the code does.</li>
+<li>When the language or framework is out of support and security patches have stopped.</li>
+<li>When several systems do overlapping jobs and could become one, as in Alberta's consolidation plan.</li>
+</ul>
+
+<h2>How do you make the decision with evidence rather than gut feeling?</h2>
+
+<p>Run the review before you decide. Alberta's method works as a diagnostic: a rules engine flags known vulnerability patterns, Claude reviews the flags and points to file and line, and you end up with a prioritised list. That list tells you a lot about the system. Many findings scattered evenly suggest patching. Findings clustering in the same modules, or findings in code with no tests and no owner, suggest rebuilding.</p>
+
+<figure></figure>
+
+<p>Keep the review bounded. Pick one system, either the one touching the most sensitive data or the one most expensive to maintain. Scope the pass so your developers can read every finding.</p>
+
+<h2>What does a safe rebuild look like?</h2>
+
+<ol>
+<li>Tests that describe the current behaviour, written before anything changes. Claude can draft them; a developer confirms they describe what the system should do.</li>
+<li>The rebuild on a separate branch, never in place.</li>
+<li>The new system passes the same tests as the old one.</li>
+<li>A named engineer approves the switch.</li>
+<li>The old system stays available for rollback for a defined period.</li>
+</ol>
+
+<p>None of these steps is new. What changed is that the expensive part in the middle got much cheaper, which makes it irresponsible to skip the cheap parts around it.</p>
+
+<h2>How do you budget a review or a rebuild?</h2>
+
+<p>Ask for the running cost before you start, not the project price alone. A model-driven review is billed by consumption, and the size of the codebase, the model chosen for each stage and the number of passes all move the number. A specialist should be able to estimate it in the first conversation, with the assumptions said out loud, and you should set a ceiling for the first pass.</p>
+
+<p>Then compare like with like. On one side, the developer hours your team currently spends keeping the system alive, plus the security exposure you carry while it stays as it is. On the other, the consumption cost of the review or rebuild plus the developer hours for reading findings, approving changes and testing. The second column has become much shorter in the middle, which is the part Alberta's case demonstrates. The approval and testing hours do not shrink, and they should not.</p>
+
+<h2>How do you explain the decision to a board?</h2>
+
+<p>In three sentences. What the review found, in numbers and with the file-and-line list available. Whether patching or rebuilding is cheaper over the next two years, and why. Who approves each change and how it is recorded. A board does not need the mechanics. It needs to know the risk is bounded and the decision is evidenced.</p>
+
+<h2>What does this mean for SaaS companies selling on trust?</h2>
+
+<p>An AI review that names file and line gives you something more than an internal cleanup. Because every finding can be verified, you can document to customers and auditors what you found and what you closed. For a company that sells on trust, that record is a sales argument. Enterprise buyers ask security questions in procurement; a dated table of findings, decisions and approvers answers many of them.</p>
+
+<h2>Where should the code be processed?</h2>
+
+<p>Sending your source code to a model is sending your most valuable asset to a third party, so decide where it goes first. At the time of writing, in December 2026, Anthropic's own API and Claude.ai offer no EU processing region. Running Claude through AWS Bedrock or Google Vertex AI in a European region keeps code and data in the EU, with a data processing agreement in place.</p>
+
+<p>Before any scan, check the codebase for secrets. Credentials, API keys and customer data in code or test files go wherever the code goes. Move them out first and rotate any keys you find.</p>
+
+
+<h2>Where would I start?</h2>
+
+<p>With the system you have been postponing. Run a bounded review on it, read the findings, and let the pattern of findings tell you whether to patch or rebuild. Either way, keep the approval step and the file-and-line trail. That is what turns a fast result into one you can stand behind.</p>
+
+<p>The full case, including the red team and blue team agents Alberta built for ongoing oversight, is in <a href="https://brinvik.com/en/journal/alberta-claude-cybersecurity-code-review?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-alberta-claude-cybersecurity-code-review&amp;utm_content=githubpages-en">my analysis of Alberta's Claude security review</a>. The Danish edition is <a href="https://brinvik.com/da/journal/alberta-claude-sikkerhedsgennemgang-kode?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-alberta-claude-cybersecurity-code-review&amp;utm_content=githubpages-da">Alberta sikrede 466 millioner linjer kode med Claude på 20 timer</a>. If you want help scoping a first review or a rebuild decision on your own systems, here is <a href="https://brinvik.com/en/services/internal-ai-tools?utm_source=github&amp;utm_medium=article&amp;utm_campaign=backfill-alberta-claude-cybersecurity-code-review&amp;utm_content=githubpages-en-service">how I build internal AI tools with Claude</a>.</p>
+</article>
+</main>
+</body>
+</html>
